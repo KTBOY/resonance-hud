@@ -46,7 +46,7 @@ Skill 会在这些请求时激活，并套用令牌体系与组件配方。
 | 文件 File | 用途 Purpose |
 |---|---|
 | `SKILL.md` | 设计令牌、六个签名元素、硬性规则、反模式、验收清单 / Design tokens, six signature elements, hard rules, anti-patterns, checklist |
-| `reference.md` | 可复制粘贴的配方：标题栏、项选择器、开关、分段控件、页脚、切角 / Copy-paste recipes: title bar, item picker, switch, segmented control, footer, chamfers |
+| `reference.md` | 可复制粘贴的配方：标题栏、项选择器、开关、分段控件、共鸣接入按钮、页脚、切角 / Copy-paste recipes: title bar, item picker, switch, segmented control, resonance link button, footer, chamfers |
 | `demo.html` | 可运行的组件画廊——用浏览器打开 / Runnable component gallery — open it in a browser |
 
 ## 为什么做这个 Why this exists

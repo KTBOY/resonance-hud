@@ -337,6 +337,240 @@ if (i >= 0) pill.style.setProperty('--i', i);
 
 > Also shorten the panel's top hairline to `right: 18px` so it stops where the cut begins. In Electron the window needs `transparent: true` for the cut to show through.
 
+## 共鸣接入按钮 Resonance link button
+
+带阶梯投影、旋转扫光、字符替换动画和按压飞溅的 CTA 按钮。切角矩形，四态交互：默认 → hover → active → focus。
+
+> CTA button with stepped shadow, rotating sweep, character-swap animation, and click splash. Chamfered rectangle, four states: default → hover → active → focus.
+
+```html
+<button class="rlink">
+  <div class="rlink-bg"></div>
+  <!-- 按压飞溅 SVG -->
+  <svg class="rlink-splash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 342 208" height="208" width="342">
+    <path stroke-linecap="round" stroke-width="3" d="M54.1054 99.7837C54.1054 99.7837 40.0984 90.7874 26.6893 97.6362C13.2802 104.485 1.5 97.6362 1.5 97.6362"></path>
+    <path stroke-linecap="round" stroke-width="3" d="M285.273 99.7841C285.273 99.7841 299.28 90.7879 312.689 97.6367C326.098 104.486 340.105 95.4893 340.105 95.4893"></path>
+    <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M281.133 64.9917C281.133 64.9917 287.96 49.8089 302.934 48.2295C317.908 46.6501 319.712 36.5272 319.712 36.5272"></path>
+    <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M281.133 138.984C281.133 138.984 287.96 154.167 302.934 155.746C317.908 157.326 319.712 167.449 319.712 167.449"></path>
+    <path stroke-linecap="round" stroke-width="3" d="M230.578 57.4476C230.578 57.4476 225.785 41.5051 236.061 30.4998C246.337 19.4945 244.686 12.9998 244.686 12.9998"></path>
+    <path stroke-linecap="round" stroke-width="3" d="M230.578 150.528C230.578 150.528 225.785 166.471 236.061 177.476C246.337 188.481 244.686 194.976 244.686 194.976"></path>
+    <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M170.392 57.0278C170.392 57.0278 173.89 42.1322 169.571 29.54C165.252 16.9478 168.751 2.05227 168.751 2.05227"></path>
+    <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M170.392 150.948C170.392 150.948 173.89 165.844 169.571 178.436C165.252 191.028 168.751 205.924 168.751 205.924"></path>
+    <path stroke-linecap="round" stroke-width="3" d="M112.609 57.4476C112.609 57.4476 117.401 41.5051 107.125 30.4998C96.8492 19.4945 98.5 12.9998 98.5 12.9998"></path>
+    <path stroke-linecap="round" stroke-width="3" d="M112.609 150.528C112.609 150.528 117.401 166.471 107.125 177.476C96.8492 188.481 98.5 194.976 98.5 194.976"></path>
+    <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M62.2941 64.9917C62.2941 64.9917 55.4671 49.8089 40.4932 48.2295C25.5194 46.6501 23.7159 36.5272 23.7159 36.5272"></path>
+    <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3" d="M62.2941 145.984C62.2941 145.984 55.4671 161.167 40.4932 162.746C25.5194 164.326 23.7159 174.449 23.7159 174.449"></path>
+  </svg>
+  <div class="rlink-wrap">
+    <!-- focus 描边路径 -->
+    <svg class="rlink-path" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 221 42" height="42" width="221">
+      <path stroke-linecap="round" stroke-width="3"
+        d="M182.7 2 H211 L219 10 V32 L211 40 H10 L2 32 V10 L10 2 H47.9"></path>
+    </svg>
+    <div class="rlink-outline"></div>
+    <div class="rlink-content">
+      <span class="rlink-c1">
+        <span data-label="接" style="--i:1">接</span>
+        <span data-label="入" style="--i:2">入</span>
+        <span data-label="共" style="--i:3">共</span>
+        <span data-label="鸣" style="--i:4">鸣</span>
+      </span>
+      <div class="rlink-arrow"><div></div></div>
+      <span class="rlink-c2">
+        <span data-label="已" style="--i:1">已</span>
+        <span data-label="同" style="--i:2">同</span>
+        <span data-label="步" style="--i:3">步</span>
+      </span>
+    </div>
+  </div>
+</button>
+```
+
+```css
+.rlink {
+  outline: none; cursor: pointer;
+  font-size: 21px; font-family: inherit;
+  background: transparent; border: 0;
+  position: relative; width: 230px; height: 74px;
+}
+/* 四角角标 —— hover 时外扩 */
+.rlink::before, .rlink::after {
+  content: ''; position: absolute; z-index: 20;
+  width: 9px; height: 9px;
+  border-color: var(--gold); pointer-events: none;
+  transition: all .3s var(--ease);
+}
+.rlink::before { right: -7px; top: -7px;   border-top: 1.5px solid;    border-right: 1.5px solid; }
+.rlink::after  { left: 5px;   bottom: 5px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.rlink:hover::before { right: -9px; top: -9px;   border-color: var(--gold-bright); }
+.rlink:hover::after  { left: 7px;   bottom: 7px; border-color: var(--gold-bright); }
+
+/* 基座 —— 阶梯投影 */
+.rlink-bg {
+  position: absolute; inset: 0;
+  background: #262117;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.rlink-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background: transparent;
+  transition: all .3s var(--ease);
+  box-shadow:
+    -6px 6px 0 0 rgba(201,172,103,.14),
+    -12px 12px 0 0 rgba(201,172,103,.09),
+    -18px 18px 0 0 rgba(201,172,103,.05),
+    0 18px 40px rgba(0,0,0,.55);
+}
+
+/* 悬浮壳 —— 金色渐变描边 + 切角 */
+.rlink-wrap {
+  overflow: hidden; height: 100%;
+  transform: translate(6px, -6px);
+  padding: 1px;
+  background: linear-gradient(to bottom, var(--gold), var(--gold-dim));
+  position: relative;
+  transition: all .3s var(--ease);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* 旋转扫光 */
+.rlink-outline {
+  position: absolute; overflow: hidden; inset: 0;
+  opacity: 0; outline: none;
+  transition: all .4s var(--ease);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.rlink-outline::before {
+  content: '';
+  position: absolute; inset: 2px;
+  width: 110px; height: 300px; margin: auto;
+  background: linear-gradient(to right, transparent 0%, var(--gold-bright) 50%, transparent 100%);
+  animation: rlink-spin 3s linear infinite;
+  animation-play-state: paused;
+}
+
+/* 面层 */
+.rlink-content {
+  pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1; position: relative; height: 100%; gap: 14px;
+  font-weight: 600; letter-spacing: 2px;
+  transition: all .3s var(--ease);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(201,172,103,.16), transparent 60%),
+    linear-gradient(168deg, #23242a, #15171b 70%);
+  box-shadow: inset 0 1px 0 rgba(230,207,149,.28), inset 0 -10px 18px rgba(0,0,0,.5);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.rlink-content::before {
+  content: ''; inset: 0; position: absolute; z-index: 10;
+  background: repeating-linear-gradient(115deg,
+    rgba(255,255,255,.022) 0 1px, transparent 1px 5px);
+}
+.rlink-content::after {
+  content: 'RESONANCE LINK';
+  position: absolute; left: 0; right: 0; bottom: 5px;
+  text-align: center;
+  font: 400 7px/1 var(--latin); letter-spacing: 3px;
+  color: var(--gold-dim);
+}
+
+/* 字符动画 */
+.rlink-c1, .rlink-c2 {
+  transition: all .3s var(--ease);
+  display: flex; align-items: center; justify-content: center;
+}
+.rlink-c1 span, .rlink-c2 span { display: block; color: transparent; position: relative; }
+.rlink-c1 span { animation: rlink-charIn 1.2s ease backwards calc(var(--i) * .03s); }
+.rlink-c1 span::before,
+.rlink-c1 span::after,
+.rlink-c2 span::after {
+  content: attr(data-label); position: absolute;
+  color: var(--cream); text-shadow: 0 0 10px rgba(201,172,103,.35); left: 0;
+}
+.rlink-c1 span::before,
+.rlink-c2 span::before { opacity: 0; transform: translateY(-100%); }
+.rlink-c2 { position: absolute; left: 92px; }
+.rlink-c2 span::after {
+  opacity: 1; color: var(--gold-bright);
+  text-shadow: 0 0 18px rgba(201,172,103,.45);
+}
+
+/* 箭头 */
+.rlink-arrow { z-index: 10; animation: rlink-resetArrow .8s cubic-bezier(.7,-.5,.3,1.2) forwards; }
+.rlink-arrow div, .rlink-arrow div::before, .rlink-arrow div::after {
+  height: 2px; background-color: var(--gold-bright);
+}
+.rlink-arrow div::before, .rlink-arrow div::after {
+  content: ''; position: absolute; right: 0;
+  transform-origin: center right; width: 13px;
+  transition: all .3s var(--ease);
+}
+.rlink-arrow div {
+  position: relative; width: 24px;
+  box-shadow: 0 0 8px rgba(201,172,103,.5);
+  transform: scale(.9);
+  background: linear-gradient(to right, var(--gold), var(--gold-bright));
+  animation: rlink-swing 1s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.rlink-arrow div::before { transform: rotate(44deg); top: 1px; animation: rlink-rot1 1s linear infinite; animation-play-state: paused; }
+.rlink-arrow div::after  { bottom: 1px; transform: rotate(316deg); animation: rlink-rot2 1s linear infinite; animation-play-state: paused; }
+
+/* 描边路径 */
+.rlink-path {
+  position: absolute; z-index: 12; bottom: 0; left: 0; right: 0;
+  stroke: var(--gold-bright); stroke-dasharray: 150 480; stroke-dashoffset: 150;
+  pointer-events: none;
+}
+/* 飞溅 */
+.rlink-splash {
+  position: absolute; top: 0; left: 0; pointer-events: none;
+  stroke-dasharray: 60 60; stroke-dashoffset: 60;
+  transform: translate(-17%, -31%); stroke: var(--gold);
+}
+
+/* —— 状态 —— */
+.rlink:hover .rlink-c1 span::before { animation: rlink-charIn .7s ease calc(var(--i) * .03s); }
+.rlink:hover .rlink-c1 span::after  { opacity: 1; animation: rlink-charOut .7s ease calc(var(--i) * .03s); }
+.rlink:hover .rlink-wrap { transform: translate(8px, -8px); background: linear-gradient(to bottom, var(--gold-bright), var(--gold-dim)); }
+.rlink:hover .rlink-outline { opacity: 1; }
+.rlink:hover .rlink-outline::before,
+.rlink:hover .rlink-arrow div::before,
+.rlink:hover .rlink-arrow div::after,
+.rlink:hover .rlink-arrow div { animation-play-state: running; }
+
+.rlink:active .rlink-bg::before {
+  opacity: .6;
+  box-shadow: -4px 4px 0 0 rgba(201,172,103,.12), -8px 8px 0 0 rgba(201,172,103,.07), 0 10px 24px rgba(0,0,0,.5);
+}
+.rlink:active .rlink-content { box-shadow: inset 0 10px 16px rgba(0,0,0,.55), inset 0 -1px 0 rgba(230,207,149,.2); }
+.rlink:active .rlink-outline { opacity: 0; }
+.rlink:active .rlink-wrap { transform: translate(3px, -3px); }
+.rlink:active .rlink-splash { animation: rlink-splash .8s cubic-bezier(.3,0,0,1) forwards .05s; }
+
+.rlink:focus .rlink-path { animation: rlink-path 1.6s ease forwards .2s; }
+.rlink:focus .rlink-arrow { animation: rlink-arrow 1s cubic-bezier(.7,-.5,.3,1.5) forwards; }
+.rlink-c2 span::after, .rlink:focus .rlink-c1 span { animation: rlink-charOut .5s ease forwards calc(var(--i) * .03s); }
+.rlink:focus .rlink-c2 span::after { animation: rlink-charIn 1s ease backwards calc(var(--i) * .03s); }
+
+/* 关键帧 */
+@keyframes rlink-spin     { to { transform: rotate(360deg); } }
+@keyframes rlink-charIn    { 0% { transform: translateY(50%); opacity: 0; filter: blur(20px); } 20% { transform: translateY(70%); opacity: 1; } 50% { transform: translateY(-15%); opacity: 1; filter: blur(0); } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes rlink-charOut   { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-70%); opacity: 0; filter: blur(3px); } }
+@keyframes rlink-arrow     { 0% { opacity: 1; } 50% { transform: translateX(60px); opacity: 0; } 51% { transform: translateX(-190px); opacity: 0; } 100% { transform: translateX(-118px); opacity: 1; } }
+@keyframes rlink-swing     { 50% { transform: translateX(5px) scale(.9); } }
+@keyframes rlink-rot1      { 50% { transform: rotate(30deg); } 80% { transform: rotate(55deg); } }
+@keyframes rlink-rot2      { 50% { transform: rotate(330deg); } 80% { transform: rotate(300deg); } }
+@keyframes rlink-resetArrow { 0% { transform: translateX(-118px); } 100% { transform: translateX(0); } }
+@keyframes rlink-path      { from { stroke: var(--cream); } to { stroke-dashoffset: -480; stroke: var(--gold-bright); } }
+@keyframes rlink-splash    { to { stroke-dasharray: 2 60; stroke-dashoffset: -60; } }
+```
+
+按钮是这套语言里装饰密度最高的单品——阶梯投影、旋转扫光、字符替换、飞溅线条、描边路径五种效果叠加在一个元素上。如果场景偏安静，只保留 hover 字符替换 + focus 描边路径即可，其余效果按需裁剪。
+
+> This button is the most ornament-dense piece in the language — five effects stacked on one element. For calmer contexts, keep only the hover character swap and focus path stroke; trim the rest as needed.
+
 ## 减少动态效果 Reduced motion
 
 ```css
