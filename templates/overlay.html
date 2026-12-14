@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonance HUD · 悬浮层 OVERLAY</title>
+  <link rel="stylesheet" href="../assets/resonance.css">
+  <style>
+    /* 页面专属：1280×720 场景 + 四类悬浮层
+       默认把四类同时展开，方便一张截图看全；真实应用里一次只开一类。 */
+    body { margin: 0; display: flex; justify-content: center; align-items: flex-start; }
+
+    .stage {
+      position: relative; flex: none; width: 1280px; height: 720px; overflow: hidden;
+      background:
+        radial-gradient(90% 70% at 50% 0%, rgba(201, 172, 103, .07), transparent 70%),
+        linear-gradient(180deg, #0d0e11 0%, #121418 60%, #17191d 100%);
+    }
+
+    .scene { position: absolute; left: 40px; top: 110px; width: 360px; }
+    .scene .panel-body { display: flex; flex-direction: column; gap: 9px; padding-top: 4px; }
+
+    /* 遮罩之上仍要清晰可读的三类：Toast / 菜单 / 局部加载 */
+    .stage .toasts { z-index: 12; }
+    .stage .menu { z-index: 12; }
+    .stage .veil { z-index: 12; }
+
+    .dialog-head .close {
+      width: 26px; height: 26px; flex: none;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream-dim);
+      transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+    }
+    .dialog-head .close:hover { color: var(--danger); background: rgba(255, 107, 94, .12); }
+    .dialog-body p + p { margin-top: 8px; }
+  </style>
+</head>
+
+<body>
+  <div class="stage" data-menu-scope>
+    <!-- 场景底：一个终端面板 -->
+    <div class="panel scene">
+      <div class="titlebar">
+        <span class="diamond"></span>
+        <span class="tt"><b>共鸣终端</b><i>RESONANCE TERMINAL</i></span>
+        <button class="close" aria-label="关闭">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round">
+            <path d="M5 5l14 14M19 5L5 19" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="panel-body">
+        <section class="card">
+          <div class="card-head">
+            <span class="mk"></span><span class="zh">共鸣者</span>
+            <span class="ln"></span><span class="en">RESONATOR</span>
+          </div>
+          <div class="picker" data-picker>
+            <button class="item active" data-id="a" style="--c:#d9b45c">
+              <span class="cn"></span><span class="cn"></span><span class="cn"></span><span class="cn"></span>
+              <div class="thumb"><span>A</span></div>
+              <div class="nm">主体·甲</div>
+            </button>
+            <button class="item" data-id="b" style="--c:#5aa9d6">
+              <span class="cn"></span><span class="cn"></span><span class="cn"></span><span class="cn"></span>
+              <div class="thumb"><span>B</span></div>
+              <div class="nm">主体·青</div>
+            </button>
+            <button class="item" data-id="c" style="--c:#d16a5e">
+              <span class="cn"></span><span class="cn"></span><span class="cn"></span><span class="cn"></span>
+              <div class="thumb"><span>C</span></div>
+              <div class="nm">主体·赤</div>
+            </button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="mk"></span><span class="zh">档案同步</span>
+            <span class="ln"></span><span class="en">SYNC</span>
+          </div>
+          <div class="row">
+            <span class="icoframe icoframe--sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12a8 8 0 0 1 13.7-5.7M20 12a8 8 0 0 1-13.7 5.7" />
+                <path d="M18 3v4h-4M6 21v-4h4" />
+              </svg>
+            </span>
+            <span class="txt">
+              <div class="name">正在校验资源</div>
+              <div class="desc">已完成 12 / 18 项</div>
+            </span>
+          </div>
+          <div class="veil">
+            <span class="pct">62%</span>
+            <span class="bar"><i style="--p:.62"></i></span>
+            <span class="lab">SYNCING</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="mk"></span><span class="zh">危险操作</span>
+            <span class="ln"></span><span class="en">DANGER</span>
+          </div>
+          <div class="row">
+            <span class="txt">
+              <div class="name">解除共鸣绑定</div>
+              <div class="desc">清除全部档案与参数</div>
+            </span>
+            <button class="btn btn--sm btn--danger" data-dialog-open="confirm">解除</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="actions">
+        <span class="hint">右键场景可打开菜单</span>
+        <span class="spacer"></span>
+        <button class="btn btn--sm" data-menu-open>操作菜单</button>
+        <button class="btn btn--sm" id="toastBtn">推送通知</button>
+      </div>
+    </div>
+
+    <!-- 场景内右键菜单（默认展开） -->
+    <div class="menu" data-menu style="left:880px;top:470px">
+      <button data-v="sync">同步参数<span class="kbd">Ctrl S</span></button>
+      <button data-v="reset">恢复默认</button>
+      <div class="divider"></div>
+      <button data-v="unlink">解除绑定<span class="kbd">Del</span></button>
+      <button data-v="lock" disabled>锁定终端</button>
+    </div>
+
+    <!-- 确认对话框（默认展开） -->
+    <div class="scrim" data-dialog="confirm">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+        <div class="dialog-head">
+          <span class="diamond"></span>
+          <span class="zh" id="dlgTitle">解除共鸣绑定</span>
+          <span class="grow"></span>
+          <button class="close" data-dialog-close aria-label="关闭">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round">
+              <path d="M5 5l14 14M19 5L5 19" />
+            </svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <p>解除后终端将停止同步 <b>全部共鸣者档案</b>，已写入的参数不会保留。</p>
+          <p>此操作无法撤销，需要重新接入并逐项校验。</p>
+        </div>
+        <div class="dialog-foot">
+          <button class="btn btn--ghost" id="cancelBtn" data-dialog-close>取消</button>
+          <button class="btn btn--danger" id="confirmBtn">解除绑定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+  </div>
+
+  <script src="../assets/resonance.js"></script>
+  <script>
+    /* 页面专属：对话框焦点、确认动作、Toast 演示、菜单反馈 */
+    const $ = (sel) => document.querySelector(sel);
+    const scrim = $('[data-dialog="confirm"]');
+
+    const NOTICES = [
+      { title: '参数已同步', latin: 'SYNCED', text: '当前分类的更改已写入配置', tone: 'ok' },
+      { title: '终端已接入', latin: 'LINKED', text: '共鸣连接保持稳定', tone: 'info' },
+      { title: '授权即将到期', latin: 'EXPIRING', text: '剩余 3 天，请及时续期', tone: 'warn' }
+    ];
+
+    const MENU_LABELS = { sync: '同步参数', reset: '恢复默认', unlink: '解除绑定' };
+
+    /* 初始三条：时长拉长，截图与首屏都能看到完整栈 */
+    NOTICES.forEach((n) => Resonance.toast(Object.assign({ duration: 600000 }, n)));
+
+    scrim.addEventListener('open', () => $('#cancelBtn').focus());
+
+    $('#confirmBtn').addEventListener('click', () => {
+      Resonance.closeDialog(scrim);
+      Resonance.toast({ title: '已解除绑定', latin: 'UNLINKED', text: '终端已停止同步全部档案', tone: 'warn' });
+    });
+
+    let n = 0;
+    $('#toastBtn').addEventListener('click', () => {
+      const notice = NOTICES[n++ % NOTICES.length];
+      Resonance.toast(notice);
+    });
+
+    $('[data-menu]').addEventListener('pick', (e) => {
+      const label = MENU_LABELS[e.detail.value] || e.detail.value;
+      Resonance.toast({ title: '已执行', latin: 'EXECUTED', text: label, tone: 'info' });
+    });
+  </script>
+</body>
+
+</html>

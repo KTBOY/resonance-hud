@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonance HUD · 战斗 HUD</title>
+  <link rel="stylesheet" href="../assets/resonance.css">
+  <style>
+    /* 页面专属：1280×720 全屏构图，HUD 元素绝对定位在场景之上 */
+    body { margin: 0; display: flex; justify-content: center; align-items: flex-start; }
+
+    .stage {
+      position: relative; flex: none; width: 1280px; height: 720px; overflow: hidden;
+      background:
+        radial-gradient(70% 55% at 50% 108%, rgba(201, 172, 103, .1), transparent 70%),
+        linear-gradient(180deg, #0c0d10 0%, #131519 52%, #191b1f 100%);
+    }
+    .stage::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 5px);
+    }
+
+    .hud-tl { position: absolute; left: 32px; top: 26px; display: flex; align-items: center; gap: 14px; }
+    .hud-tl .bars { width: 264px; display: flex; flex-direction: column; gap: 8px; }
+
+    .compass-wrap { position: absolute; left: 430px; top: 26px; width: 420px; }
+    .compass .maj { stroke: var(--gold); stroke-width: 1.5; }
+    .compass text { font: 600 10px/1 var(--latin); letter-spacing: 1px; fill: var(--gold-bright); }
+    .compass-wrap .hd {
+      display: block; margin-top: 7px;
+      text-align: center; font: 400 8.5px/1 var(--latin); letter-spacing: 2.2px; color: var(--gold-dim);
+    }
+
+    .hud-tr { position: absolute; right: 32px; top: 26px; display: flex; gap: 9px; }
+    .res .col { display: flex; flex-direction: column; }
+
+    .hud-l { position: absolute; left: 32px; top: 132px; width: 264px; }
+    .hud-r { position: absolute; right: 32px; top: 132px; }
+
+    .minimap .mm-grid { stroke: rgba(201, 172, 103, .14); stroke-width: 1; }
+    .minimap .mm-ring { fill: none; stroke: rgba(201, 172, 103, .22); stroke-width: 1; }
+    .minimap .mm-me { fill: var(--gold-bright); }
+    .minimap .mm-target { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+
+    .hud-b { position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); }
+
+    .reticle { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; opacity: .55; }
+    .reticle .dot {
+      position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+      border: 1.5px solid var(--gold-bright); transform: rotate(45deg); box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+    <!-- 左上：等级读数 + 生命 / 能量 -->
+    <div class="hud-tl">
+      <span class="readout readout--sm">42<small>LV</small></span>
+      <div class="bars">
+        <div class="meter">
+          <span class="lab">HP</span>
+          <span class="bar"><i style="--p:.72"></i></span>
+          <span class="num">7,240</span>
+        </div>
+        <div class="meter">
+          <span class="lab">EN</span>
+          <span class="bar bar--thin"><i style="--p:.45"></i></span>
+          <span class="num">45%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 顶中：罗盘 -->
+    <div class="compass-wrap">
+      <div class="compass">
+        <svg viewBox="0 0 420 34" width="420" height="34">
+          <defs>
+            <pattern id="tick5" width="11.667" height="34" patternUnits="userSpaceOnUse">
+              <rect width="1" height="5" fill="rgba(201,172,103,.45)" />
+            </pattern>
+          </defs>
+          <rect width="420" height="34" fill="url(#tick5)" />
+          <path class="maj" d="M105 0v11M210 0v11M315 0v11" />
+          <text x="105" y="25" text-anchor="middle">W</text>
+          <text x="210" y="25" text-anchor="middle">NW</text>
+          <text x="315" y="25" text-anchor="middle">N</text>
+        </svg>
+        <span class="mark"></span>
+      </div>
+      <span class="hd">315° · 西北</span>
+    </div>
+
+    <!-- 右上：资源读数 -->
+    <div class="hud-tr">
+      <div class="res">
+        <span class="icoframe icoframe--sm">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linejoin="round">
+            <path d="M12 3l7 6-7 12-7-12z" />
+          </svg>
+        </span>
+        <span class="col">
+          <span class="num">1,284</span>
+          <span class="lab">CRYSTAL</span>
+        </span>
+      </div>
+      <div class="res">
+        <span class="icoframe icoframe--sm">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+        </span>
+        <span class="col">
+          <span class="num">56,300</span>
+          <span class="lab">CREDITS</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 左侧：任务目标 -->
+    <div class="hud-l">
+      <div class="card-head">
+        <span class="mk"></span><span class="zh">任务目标</span>
+        <span class="ln"></span><span class="en">OBJECTIVES</span>
+      </div>
+      <ul class="objectives">
+        <li class="done">
+          <span>接入共鸣终端<span class="tag">LINK · DONE</span></span>
+        </li>
+        <li class="active">
+          <span>清除共鸣干扰点<span class="tag">ACTIVE · 2 / 3</span></span>
+        </li>
+        <li>
+          <span>抵达观测站<span class="tag">PENDING · 180 M</span></span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 右侧：小地图 -->
+    <div class="hud-r">
+      <div class="minimap">
+        <svg viewBox="0 0 188 188">
+          <path class="mm-grid" d="M47 0v188M94 0v188M141 0v188M0 47h188M0 94h188M0 141h188" />
+          <circle class="mm-ring" cx="94" cy="94" r="62" />
+          <rect class="mm-target" x="139" y="40" width="9" height="9" transform="rotate(45 143.5 44.5)" />
+          <rect class="mm-target" x="52" y="128" width="9" height="9" transform="rotate(45 56.5 132.5)" />
+          <rect class="mm-me" x="89" y="89" width="10" height="10" transform="rotate(45 94 94)" />
+        </svg>
+        <span class="sweep"></span>
+        <span class="coord">X 128 · Y 044</span>
+      </div>
+    </div>
+
+    <!-- 底部：技能栏 -->
+    <div class="hud-b">
+      <div class="slots">
+        <button class="slot ready" data-max="8" aria-label="斩击">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19L19 5" />
+            <path d="M13 5h6v6" />
+          </svg>
+          <span class="cd" hidden></span>
+          <span class="key">1</span>
+        </button>
+        <button class="slot" data-max="10" aria-label="护盾">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linejoin="round">
+            <path d="M12 3l7 3v5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z" />
+          </svg>
+          <span class="cd" style="--cd:.6">6</span>
+          <span class="key">2</span>
+        </button>
+        <button class="slot ready" data-max="6" aria-label="突进">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12h11" />
+            <path d="M11 7l5 5-5 5" />
+          </svg>
+          <span class="cd" hidden></span>
+          <span class="key">3</span>
+        </button>
+        <button class="slot ready" data-max="12" aria-label="聚能">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+          </svg>
+          <span class="cd" hidden></span>
+          <span class="key">4</span>
+        </button>
+        <button class="slot" data-max="14" aria-label="爆发">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linejoin="round">
+            <path d="M12 3.5l2.3 5.2 5.2.7-3.8 3.9.9 5.6L12 16.3 7.4 18.9l.9-5.6L4.5 9.4l5.2-.7z" />
+          </svg>
+          <span class="cd" style="--cd:.79">11</span>
+          <span class="key">5</span>
+        </button>
+        <button class="slot ready" data-max="9" aria-label="修复">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l2-5 4 10 2-5h6" />
+          </svg>
+          <span class="cd" hidden></span>
+          <span class="key">6</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="reticle">
+      <span class="corners"><i></i><i></i><i></i><i></i></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <script src="../assets/resonance.js"></script>
+  <script>
+    /* 页面专属：冷却倒计时；点击槽位重新进入冷却 */
+    const slots = [...document.querySelectorAll('.slot')];
+    const left = slots.map((slot) => {
+      const cd = slot.querySelector('.cd');
+      return cd.hidden ? 0 : Number(cd.textContent);
+    });
+
+    function paint(i) {
+      const slot = slots[i], cd = slot.querySelector('.cd'), max = Number(slot.dataset.max);
+      if (left[i] > 0) {
+        cd.hidden = false;
+        cd.textContent = String(left[i]);
+        cd.style.setProperty('--cd', (left[i] / max).toFixed(3));
+        slot.classList.remove('ready');
+      } else {
+        cd.hidden = true;
+        slot.classList.add('ready');
+      }
+    }
+
+    slots.forEach((slot, i) => {
+      slot.addEventListener('click', () => { left[i] = Number(slot.dataset.max); paint(i); });
+    });
+
+    setInterval(() => {
+      left.forEach((n, i) => { if (n > 0) { left[i] = n - 1; paint(i); } });
+    }, 1000);
+  </script>
+</body>
+
+</html>

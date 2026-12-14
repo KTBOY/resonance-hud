@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonance HUD · 启动器 LAUNCHER</title>
+  <link rel="stylesheet" href="../assets/resonance.css">
+  <link rel="stylesheet" href="../assets/resonance-link.css">
+  <style>
+    /* 页面专属布局：字标 / 公告与下载 / 接入按钮 */
+    body { display: flex; justify-content: center; align-items: flex-start; padding: 40px 24px; }
+
+    .launcher { width: 1100px; min-height: 700px; display: flex; flex-direction: column; }
+
+    .l-top { display: flex; align-items: center; gap: 12px; padding: 14px 10px 0 28px; }
+    .l-top .sp { flex: 1; }
+    .l-top .close {
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream-dim);
+      transition: color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+    }
+    .l-top .close:hover { color: var(--danger); background: rgba(255, 107, 94, .12); }
+
+    .l-body { flex: 1; display: flex; flex-direction: column; padding: 20px 28px 0; }
+    .l-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .l-head .wordmark .zh { font-size: 52px; letter-spacing: 14px; }
+    .l-head .wordmark .en { font-size: 12px; letter-spacing: 9px; }
+    .l-head .side { display: flex; flex-direction: column; align-items: flex-end; gap: 9px; padding-bottom: 4px; }
+
+    .l-main { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 12px; margin-top: 24px; }
+
+    .dl-size { display: flex; justify-content: space-between; margin-top: 8px; font: 400 9px/1 var(--latin); letter-spacing: 1.6px; color: var(--cream-dim); }
+    .dl-foot { display: flex; align-items: center; gap: 10px; margin-top: 13px; }
+    .dl-foot .hint { flex: 1; }
+
+    .l-cta { margin-top: auto; }
+    .l-cta .rlink-stage { max-width: 420px; margin: 0 auto; padding: 34px 0 32px; }
+
+    .launcher .toasts { top: 52px; right: 18px; }
+  </style>
+</head>
+
+<body>
+  <div class="panel launcher">
+    <div class="l-top">
+      <span class="chip">VER 2.4.0</span>
+      <span class="sp"></span>
+      <span class="status"><s></s>终端在线 · 授权有效</span>
+      <button class="close" id="closeBtn" aria-label="关闭">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round">
+          <path d="M5 5l14 14M19 5L5 19" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="l-body">
+      <div class="l-head">
+        <div class="wordmark">
+          <span class="zh">共鸣终端</span>
+          <span class="en">RESONANCE TERMINAL</span>
+        </div>
+        <div class="side">
+          <span class="hint">BUILD 2026.12.10 · 正式版通道</span>
+          <span class="hint">接入后可同步全部终端参数</span>
+        </div>
+      </div>
+
+      <div class="l-main">
+        <section class="card">
+          <div class="card-head">
+            <span class="mk"></span><span class="zh">公告</span>
+            <span class="ln"></span><span class="en">NOTICES</span>
+          </div>
+          <div class="timeline">
+            <div class="tl-item is-new">
+              <div class="date">2026.12.10</div>
+              <div class="title">冬季共鸣更新</div>
+              <div class="text">新增三位共鸣者档案，接入协议升级至 2.4。</div>
+            </div>
+            <div class="tl-item">
+              <div class="date">2026.12.02</div>
+              <div class="title">显形尺度上限提升</div>
+              <div class="text">可调范围由 30 — 130% 扩展至 30 — 150%。</div>
+            </div>
+            <div class="tl-item">
+              <div class="date">2026.11.24</div>
+              <div class="title">启动自检提速</div>
+              <div class="text">自检耗时由 8 秒缩短至 3 秒。</div>
+            </div>
+            <div class="tl-item">
+              <div class="date">2026.11.15</div>
+              <div class="title">档案同步延迟下降</div>
+              <div class="text">跨设备同步延迟由 6 秒降至 1.5 秒。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="mk"></span><span class="zh">资源下载</span>
+            <span class="ln"></span><span class="en">DOWNLOAD</span>
+          </div>
+          <div class="val-row">
+            <span class="readout" id="dlPct">68<small>%</small></span>
+            <span class="hint" id="dlEta">剩余 2 分钟</span>
+          </div>
+          <div class="bar bar--tall"><i id="dlBar" style="--p:.68"></i></div>
+          <div class="dl-size"><span id="dlSize">4.2 / 6.2 GB</span><span id="dlItems">12 / 18 项资源</span></div>
+          <div class="divider"></div>
+          <div class="row">
+            <span class="icoframe icoframe--sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            </span>
+            <span class="txt">
+              <div class="name">完整性校验通过</div>
+              <div class="desc">已下载资源均与清单一致</div>
+            </span>
+          </div>
+          <div class="divider"></div>
+          <div class="field">
+            <span class="name">基础资源包</span>
+            <span class="val">3.1 GB</span>
+          </div>
+          <div class="field">
+            <span class="name">语音包 · 中文</span>
+            <span class="val">0.8 GB</span>
+          </div>
+          <div class="field">
+            <span class="name">画质包 · 高清</span>
+            <span class="val">2.3 GB</span>
+          </div>
+          <div class="dl-foot">
+            <span class="hint">下载完成后自动进入接入</span>
+            <button class="btn btn--sm" id="dlBtn">继续下载</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="l-cta">
+        <div class="rlink-stage">
+        <span class="diamond l"></span>
+        <span class="diamond r"></span>
+        <button class="rlink">
+          <div class="rlink-bg"></div>
+          <svg class="rlink-splash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 342 208"
+            height="208" width="342">
+            <path stroke-linecap="round" stroke-width="3"
+              d="M54.1054 99.7837C54.1054 99.7837 40.0984 90.7874 26.6893 97.6362C13.2802 104.485 1.5 97.6362 1.5 97.6362">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M285.273 99.7841C285.273 99.7841 299.28 90.7879 312.689 97.6367C326.098 104.486 340.105 95.4893 340.105 95.4893">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M281.133 64.9917C281.133 64.9917 287.96 49.8089 302.934 48.2295C317.908 46.6501 319.712 36.5272 319.712 36.5272">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M281.133 138.984C281.133 138.984 287.96 154.167 302.934 155.746C317.908 157.326 319.712 167.449 319.712 167.449">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M230.578 57.4476C230.578 57.4476 225.785 41.5051 236.061 30.4998C246.337 19.4945 244.686 12.9998 244.686 12.9998">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M230.578 150.528C230.578 150.528 225.785 166.471 236.061 177.476C246.337 188.481 244.686 194.976 244.686 194.976">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M170.392 57.0278C170.392 57.0278 173.89 42.1322 169.571 29.54C165.252 16.9478 168.751 2.05227 168.751 2.05227">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M170.392 150.948C170.392 150.948 173.89 165.844 169.571 178.436C165.252 191.028 168.751 205.924 168.751 205.924">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M112.609 57.4476C112.609 57.4476 117.401 41.5051 107.125 30.4998C96.8492 19.4945 98.5 12.9998 98.5 12.9998">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M112.609 150.528C112.609 150.528 117.401 166.471 107.125 177.476C96.8492 188.481 98.5 194.976 98.5 194.976">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M62.2941 64.9917C62.2941 64.9917 55.4671 49.8089 40.4932 48.2295C25.5194 46.6501 23.7159 36.5272 23.7159 36.5272">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M62.2941 145.984C62.2941 145.984 55.4671 161.167 40.4932 162.746C25.5194 164.326 23.7159 174.449 23.7159 174.449">
+            </path>
+          </svg>
+          <div class="rlink-wrap">
+            <svg class="rlink-path" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 221 42" height="42"
+              width="221">
+              <path stroke-linecap="round" stroke-width="3"
+                d="M182.7 2 H211 L219 10 V32 L211 40 H10 L2 32 V10 L10 2 H47.9"></path>
+            </svg>
+            <div class="rlink-outline"></div>
+            <div class="rlink-content">
+              <span class="rlink-c1">
+                <span data-label="接" style="--i:1">接</span>
+                <span data-label="入" style="--i:2">入</span>
+                <span data-label="共" style="--i:3">共</span>
+                <span data-label="鸣" style="--i:4">鸣</span>
+              </span>
+              <div class="rlink-arrow">
+                <div></div>
+              </div>
+              <span class="rlink-c2">
+                <span data-label="已" style="--i:1">已</span>
+                <span data-label="同" style="--i:2">同</span>
+                <span data-label="步" style="--i:3">步</span>
+              </span>
+            </div>
+          </div>
+        </button>
+      </div>
+        <div class="foot">
+          <span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          HOVER TO ENGAGE · CLICK TO SYNC
+          <span class="dots mirror"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+  </div>
+
+  <script src="../assets/resonance.js"></script>
+  <script>
+    /* 页面专属：下载进度演示、接入按钮、关闭 */
+    const $ = (sel) => document.querySelector(sel);
+
+    const TOTAL = 6.2, ITEMS = 18;
+    let pct = 68, timer = null;
+
+    const pctEl = $('#dlPct'), bar = $('#dlBar'), eta = $('#dlEta');
+    const sizeEl = $('#dlSize'), itemsEl = $('#dlItems'), dlBtn = $('#dlBtn');
+
+    function render() {
+      pctEl.firstChild.nodeValue = String(pct);
+      bar.style.setProperty('--p', (pct / 100).toFixed(3));
+      sizeEl.textContent = (TOTAL * pct / 100).toFixed(1) + ' / ' + TOTAL.toFixed(1) + ' GB';
+      itemsEl.textContent = Math.floor(ITEMS * pct / 100) + ' / ' + ITEMS + ' 项资源';
+      eta.textContent = pct >= 100 ? '已完成' : '剩余 ' + Math.max(1, Math.ceil((100 - pct) * .06)) + ' 分钟';
+      dlBtn.textContent = pct >= 100 ? '已完成' : (timer ? '暂停' : '继续下载');
+      dlBtn.disabled = pct >= 100;
+    }
+
+    function stop() { clearInterval(timer); timer = null; render(); }
+
+    dlBtn.addEventListener('click', () => {
+      if (timer) { stop(); return; }
+      timer = setInterval(() => {
+        pct = Math.min(100, pct + 1);
+        render();
+        if (pct >= 100) {
+          stop();
+          Resonance.toast({ title: '资源就绪', latin: 'READY', text: '全部资源已下载并通过校验', tone: 'ok' });
+        }
+      }, 120);
+      render();
+    });
+
+    $('.rlink').addEventListener('click', () => {
+      Resonance.toast({ title: '已接入共鸣', latin: 'LINKED', text: '终端参数同步完成', tone: 'ok' });
+    });
+
+    $('#closeBtn').addEventListener('click', () => {
+      Resonance.toast({ title: '已最小化', latin: 'MINIMIZED', text: '下载任务在后台继续', tone: 'info' });
+    });
+
+    render();
+  </script>
+</body>
+
+</html>

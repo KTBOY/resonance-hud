@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resonance HUD · 设置面板 SETTINGS</title>
+  <link rel="stylesheet" href="../assets/resonance.css">
+  <style>
+    /* 页面专属布局：左栏分类 + 右栏设置区 + 底部操作条 */
+    body { display: flex; justify-content: center; align-items: flex-start; padding: 40px 24px; }
+
+    .settings { width: 1280px; }
+    .settings-body { display: grid; grid-template-columns: 212px minmax(0, 1fr); border-top: 1px solid var(--hair); }
+
+    .rail-col {
+      display: flex; flex-direction: column;
+      padding: 16px 10px 14px;
+      border-right: 1px solid var(--hair);
+      background: rgba(0, 0, 0, .2);
+    }
+    .rail-col .card-head { padding: 0 6px; margin-bottom: 8px; }
+    .rail-item { width: 100%; }
+    .rail-item .en { margin-left: auto; }
+    .rail-col .foot { margin-top: auto; padding-top: 18px; }
+    .rail-col .foot .tip { line-height: 1.9; text-align: center; white-space: nowrap; }
+
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .main .head { padding: 16px 18px 12px; }
+
+    .scroll {
+      height: 604px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 9px;
+      padding: 0 18px 6px;
+    }
+    .scroll::-webkit-scrollbar { width: 6px; }
+    .scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, .03); }
+    .scroll::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 0; }
+    .scroll::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+    .cat { display: flex; flex-direction: column; gap: 9px; }
+    .cat .hint-line { margin-top: 9px; }
+
+    .settings .toasts { top: 54px; right: 18px; }
+  </style>
+</head>
+
+<body>
+  <div class="panel settings">
+    <div class="titlebar">
+      <span class="diamond"></span>
+      <span class="tt"><b>共鸣终端</b><i>RESONANCE TERMINAL</i></span>
+      <button class="close" id="closeBtn" aria-label="关闭">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round">
+          <path d="M5 5l14 14M19 5L5 19" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="settings-body">
+      <nav class="rail-col" aria-label="设置分类">
+        <div class="card-head">
+          <span class="mk"></span><span class="zh">分类</span>
+          <span class="ln"></span><span class="en">CATEGORY</span>
+        </div>
+        <div class="rail">
+          <button class="rail-item active" data-target="display" data-zh="显像" data-en="DISPLAY">
+            <span class="zh">显像</span><span class="en">DISPLAY</span>
+          </button>
+          <button class="rail-item" data-target="audio" data-zh="音频" data-en="AUDIO">
+            <span class="zh">音频</span><span class="en">AUDIO</span>
+          </button>
+          <button class="rail-item" data-target="control" data-zh="控制" data-en="CONTROL">
+            <span class="zh">控制</span><span class="en">CONTROL</span>
+          </button>
+          <button class="rail-item" data-target="system" data-zh="系统" data-en="SYSTEM">
+            <span class="zh">系统</span><span class="en">SYSTEM</span>
+          </button>
+        </div>
+        <div class="foot">
+          <span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="tip">ESC TO CLOSE<br>DRAG TO MOVE</span>
+          <span class="dots mirror"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+      </nav>
+
+      <div class="main">
+        <div class="head">
+          <h1 id="catZh">显像</h1>
+          <div class="sub" id="catEn">DISPLAY</div>
+          <div class="state"><s></s>参数即时同步 · 自动写入配置</div>
+        </div>
+
+        <div class="scroll" id="scroll">
+          <!-- 显像 / DISPLAY -->
+          <div class="cat" data-cat="display">
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">显形尺度</span>
+                <span class="ln"></span><span class="en">SCALE</span>
+              </div>
+              <div class="val-row">
+                <span class="readout" id="scaleVal">100<small>%</small></span>
+                <span class="hint">30 — 150</span>
+              </div>
+              <div class="slider-box">
+                <input id="scale" type="range" min="30" max="150" step="1" value="100" style="--pct:58.33%"
+                  data-slider data-readout="#scaleVal" data-unit="%" data-seg="#scaleSeg">
+              </div>
+              <div class="ticks"><span>30</span><span>90</span><span>150</span></div>
+              <div class="seg" id="scaleSeg" data-seg data-target="#scale">
+                <span class="pill" style="--i:2"></span>
+                <button data-v="50">小</button>
+                <button data-v="75">中</button>
+                <button data-v="100" class="active">默认</button>
+                <button data-v="130">大</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">画质档位</span>
+                <span class="ln"></span><span class="en">QUALITY</span>
+              </div>
+              <div class="seg" id="qualitySeg" data-seg style="--n:3">
+                <span class="pill" style="--i:1"></span>
+                <button data-v="60">性能</button>
+                <button data-v="90" class="active">均衡</button>
+                <button data-v="144">极致</button>
+              </div>
+              <div class="hint hint-line" id="qualityHint">目标帧率 90 FPS · 动态分辨率开启</div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">视觉效果</span>
+                <span class="ln"></span><span class="en">EFFECTS</span>
+              </div>
+              <div class="row">
+                <span class="icoframe">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3c.9 2.6 2.5 4.2 5 5-2.5.8-4.1 2.4-5 5-.9-2.6-2.5-4.2-5-5 2.5-.8 4.1-2.4 5-5Z" />
+                    <path d="M5 15c.4 1.3 1.2 2.1 2.5 2.5C6.2 17.9 5.4 18.7 5 20c-.4-1.3-1.2-2.1-2.5-2.5C3.8 17.1 4.6 16.3 5 15Z" />
+                  </svg>
+                </span>
+                <span class="txt">
+                  <div class="name">星光特效</div>
+                  <div class="desc">周围环绕闪烁的粒子</div>
+                </span>
+                <button class="switch" role="switch" aria-checked="true" aria-label="星光特效" data-switch></button>
+              </div>
+              <div class="divider"></div>
+              <div class="row">
+                <span class="icoframe">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 20V10M10 20V4M16 20v-7M22 20v-4" />
+                  </svg>
+                </span>
+                <span class="txt">
+                  <div class="name">性能模式</div>
+                  <div class="desc">空闲时降低刷新率</div>
+                </span>
+                <button class="switch" role="switch" aria-checked="false" aria-label="性能模式" data-switch></button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">输出</span>
+                <span class="ln"></span><span class="en">OUTPUT</span>
+              </div>
+              <div class="field">
+                <div class="txt grow">
+                  <div class="name">分辨率</div>
+                  <div class="desc">窗口化时按显示器缩放</div>
+                </div>
+                <span class="select">
+                  <select id="resSelect" aria-label="分辨率">
+                    <option>2560 × 1440</option>
+                    <option selected>1920 × 1080</option>
+                    <option>1600 × 900</option>
+                  </select>
+                </span>
+              </div>
+              <div class="divider"></div>
+              <div class="field">
+                <div class="txt grow">
+                  <div class="name">刷新率</div>
+                  <div class="desc">与显示器同步以减少撕裂</div>
+                </div>
+                <span class="select">
+                  <select id="rateSelect" aria-label="刷新率">
+                    <option selected>144 Hz</option>
+                    <option>120 Hz</option>
+                    <option>60 Hz</option>
+                  </select>
+                </span>
+              </div>
+            </section>
+          </div>
+
+          <!-- 音频 / AUDIO -->
+          <div class="cat" data-cat="audio" hidden>
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">声压</span>
+                <span class="ln"></span><span class="en">AMPLITUDE</span>
+              </div>
+              <div class="val-row">
+                <span class="readout" id="ampVal">72<small>dB</small></span>
+                <span class="hint">0 — 100</span>
+              </div>
+              <div class="slider-box">
+                <input id="amp" type="range" min="0" max="100" step="1" value="72" style="--pct:72%"
+                  data-slider data-readout="#ampVal" data-unit="dB">
+              </div>
+              <div class="ticks"><span>0</span><span>50</span><span>100</span></div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">输出设备</span>
+                <span class="ln"></span><span class="en">DEVICE</span>
+              </div>
+              <div class="field">
+                <div class="txt grow">
+                  <div class="name">主输出</div>
+                  <div class="desc">切换后立即生效</div>
+                </div>
+                <span class="select">
+                  <select id="deviceSelect" aria-label="主输出">
+                    <option selected>耳机 · 有线</option>
+                    <option>扬声器 · 内置</option>
+                    <option>蓝牙 · 客厅</option>
+                  </select>
+                </span>
+              </div>
+              <div class="divider"></div>
+              <div class="row">
+                <span class="icoframe">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                    <path d="M17 8.5a5 5 0 0 1 0 7" />
+                  </svg>
+                </span>
+                <span class="txt">
+                  <div class="name">静音时保留提示音</div>
+                  <div class="desc">同步完成与授权失败仍会发声</div>
+                </span>
+                <button class="switch" role="switch" aria-checked="true" aria-label="静音时保留提示音" data-switch></button>
+              </div>
+            </section>
+          </div>
+
+          <!-- 控制 / CONTROL -->
+          <div class="cat" data-cat="control" hidden>
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">快捷键</span>
+                <span class="ln"></span><span class="en">SHORTCUTS</span>
+              </div>
+              <div class="keys-row">
+                <span class="txt"><span class="name">唤起终端</span></span>
+                <span class="combo"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">T</kbd></span>
+              </div>
+              <div class="divider"></div>
+              <div class="keys-row">
+                <span class="txt"><span class="name">同步参数</span></span>
+                <span class="combo"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">S</kbd></span>
+              </div>
+              <div class="divider"></div>
+              <div class="keys-row">
+                <span class="txt"><span class="name">切换共鸣者</span></span>
+                <span class="combo"><kbd class="kbd">Alt</kbd><kbd class="kbd">1</kbd><kbd class="kbd">—</kbd><kbd class="kbd">9</kbd></span>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">指针灵敏度</span>
+                <span class="ln"></span><span class="en">POINTER</span>
+              </div>
+              <div class="val-row">
+                <span class="readout readout--sm" id="ptrVal">55<small>%</small></span>
+                <span class="hint">10 — 100</span>
+              </div>
+              <div class="slider-box">
+                <input id="ptr" type="range" min="10" max="100" step="1" value="55" style="--pct:50%"
+                  data-slider data-readout="#ptrVal" data-unit="%">
+              </div>
+              <div class="ticks"><span>10</span><span>55</span><span>100</span></div>
+            </section>
+          </div>
+
+          <!-- 系统 / SYSTEM -->
+          <div class="cat" data-cat="system" hidden>
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">版本</span>
+                <span class="ln"></span><span class="en">VERSION</span>
+              </div>
+              <div class="field">
+                <span class="name">当前版本</span>
+                <span class="val">2.4.0</span>
+              </div>
+              <div class="divider"></div>
+              <div class="field">
+                <span class="name">构建日期</span>
+                <span class="val">2026.12.10</span>
+              </div>
+              <div class="divider"></div>
+              <div class="field">
+                <span class="name">更新通道</span>
+                <span class="select">
+                  <select id="channelSelect" aria-label="更新通道">
+                    <option selected>正式版</option>
+                    <option>预览版</option>
+                  </select>
+                </span>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <span class="mk"></span><span class="zh">诊断</span>
+                <span class="ln"></span><span class="en">DIAGNOSTICS</span>
+              </div>
+              <div class="row">
+                <span class="icoframe">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 6h12v12H6z" />
+                    <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+                  </svg>
+                </span>
+                <span class="txt">
+                  <div class="name">启动时自检</div>
+                  <div class="desc">检查配置完整性与连接状态</div>
+                </span>
+                <button class="switch" role="switch" aria-checked="true" aria-label="启动时自检" data-switch></button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="actions">
+          <span class="hint">更改即时写入配置</span>
+          <span class="spacer"></span>
+          <button class="btn btn--ghost" id="resetBtn">恢复默认</button>
+          <button class="btn btn--primary" id="applyBtn">应用</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts"></div>
+  </div>
+
+  <script src="../assets/resonance.js"></script>
+  <script>
+    /* 页面专属：分类切换、画质档位提示、演示用 Toast */
+    const $ = (sel) => document.querySelector(sel);
+
+    const rails = document.querySelectorAll('.rail-item');
+    const cats = document.querySelectorAll('.cat');
+
+    rails.forEach((btn) => btn.addEventListener('click', () => {
+      rails.forEach((b) => b.classList.toggle('active', b === btn));
+      cats.forEach((c) => { c.hidden = c.dataset.cat !== btn.dataset.target; });
+      $('#catZh').textContent = btn.dataset.zh;
+      $('#catEn').textContent = btn.dataset.en;
+      $('#scroll').scrollTop = 0;
+    }));
+
+    const QUALITY = { 60: '目标帧率 60 FPS · 关闭动态分辨率', 90: '目标帧率 90 FPS · 动态分辨率开启', 144: '目标帧率 144 FPS · 全分辨率渲染' };
+    $('#qualitySeg').addEventListener('change', (e) => {
+      $('#qualityHint').textContent = QUALITY[e.detail.value] || '';
+    });
+
+    $('#resetBtn').addEventListener('click', () => {
+      const scale = $('#scale');
+      scale.value = 100;
+      scale.dispatchEvent(new Event('input'));
+      $('#qualitySeg button[data-v="90"]').click();
+      Resonance.toast({ title: '已恢复默认', latin: 'RESET', text: '显形尺度 100% · 画质均衡', tone: 'info' });
+    });
+
+    $('#applyBtn').addEventListener('click', () => {
+      Resonance.toast({ title: '参数已同步', latin: 'SYNCED', text: '当前分类的更改已写入配置', tone: 'ok' });
+    });
+
+    $('#closeBtn').addEventListener('click', () => {
+      Resonance.toast({ title: '已最小化', latin: 'MINIMIZED', text: '终端仍在后台保持共鸣连接', tone: 'info' });
+    });
+  </script>
+</body>
+
+</html>
