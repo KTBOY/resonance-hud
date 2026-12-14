@@ -168,6 +168,15 @@
     const $ = (sel) => document.querySelector(sel);
     const scrim = $('[data-dialog="confirm"]');
 
+    /* 采集起点：?state=clean 隐藏初始菜单、遮罩、长驻通知与局部加载；按钮仍走真实处理函数 */
+    const CLEAN = new URLSearchParams(location.search).get('state') === 'clean';
+    if (CLEAN) {
+      $('[data-menu]').hidden = true;
+      scrim.hidden = true;
+      const veil = $('.veil');
+      if (veil) veil.hidden = true;
+    }
+
     const NOTICES = [
       { title: '参数已同步', latin: 'SYNCED', text: '当前分类的更改已写入配置', tone: 'ok' },
       { title: '终端已接入', latin: 'LINKED', text: '共鸣连接保持稳定', tone: 'info' },
@@ -177,7 +186,7 @@
     const MENU_LABELS = { sync: '同步参数', reset: '恢复默认', unlink: '解除绑定' };
 
     /* 初始三条：时长拉长，截图与首屏都能看到完整栈 */
-    NOTICES.forEach((n) => Resonance.toast(Object.assign({ duration: 600000 }, n)));
+    if (!CLEAN) NOTICES.forEach((n) => Resonance.toast(Object.assign({ duration: 600000 }, n)));
 
     scrim.addEventListener('open', () => $('#cancelBtn').focus());
 

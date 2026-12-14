@@ -1,0 +1,17 @@
+{
+  "name": "resonance-hud-showcase",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "开发专用采集工具：驱动本机 Edge 复拍模板截图与 GIF。不进入页面运行依赖。",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

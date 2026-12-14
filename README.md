@@ -8,24 +8,56 @@
 
 > Near-black base, a single brand-gold accent, hairline borders, pure right angles, L-shaped corner brackets, bilingual CJK/Latin section labels, diamond nodes. Every ornament is drawn with CSS or inline SVG — no image assets, no web fonts, crisp at any DPI.
 
+<a href="examples/web/launcher.jpg"><img src="examples/web/launcher.jpg" width="880" alt="启动器 / Launcher"></a>
+
+## 安装 Install
+
+```bash
+npx skills add https://github.com/KTBOY/resonance-hud --skill resonance-hud
+```
+
+或者把目录复制到项目的 `.qoder/skills/`（Qoder）/ `.claude/skills/`（Claude Code）。下载后保留相对目录，双击 [templates/launcher.html](templates/launcher.html) 就是上图这个启动器。
+
+> Or copy the directory into your project's `.qoder/skills/` (Qoder) / `.claude/skills/` (Claude Code). Keep the relative folders after downloading, then double-click [templates/launcher.html](templates/launcher.html) for the launcher above.
+
 ## 预览 Preview
 
 不用起服务器：双击 [demo.html](demo.html) 看组件画廊，双击 [templates/](templates/) 里任意一个场景直接开工。下面的截图和录屏都是从模板实际跑出来的；GIF 帧率低、颜色也压缩过，动画手感以浏览器里跑的为准。
 
-> No server needed: double-click [demo.html](demo.html) for the component gallery, or any scene in [templates/](templates/) to start building. The screenshots and the recording below are captured from the templates themselves; the GIF is low-fps and colour-compressed, so judge the motion in a browser.
+> No server needed: double-click [demo.html](demo.html) for the component gallery, or any scene in [templates/](templates/) to start building. The screenshots and recordings below are captured from the templates themselves; the GIFs are low-fps and colour-compressed, so judge the motion in a browser.
 
-### 用起来什么样 What it looks like
+### 单项动效 Motion details
 
-四个场景模板各一张整页截图（`examples/web/`），点图看大图；右边是文件、构图，和一行就能让 agent 做出来的提示词。
+每段 GIF 只给一个看点，裁到动作本身；点图看原尺寸。全部录屏的索引在 [docs/gallery.md](docs/gallery.md)。
 
-> One full-page screenshot per scene template (`examples/web/`) — click to enlarge. On the right: the file, the composition, and a one-line prompt that gets an agent there.
+> Each GIF shows one detail, cropped to the action itself; click for full size. The index of every recording lives in [docs/gallery.md](docs/gallery.md).
+
+| 接入共鸣 · Resonance link | 显形尺度 · Scale |
+|---|---|
+| <a href="examples/motion/each/link.gif"><img src="examples/motion/each/link.gif" width="358" alt="共鸣接入按钮：悬停刻度放射、按下溅开、聚焦后字样翻到「已同步」"></a> | <a href="examples/motion/each/scale.gif"><img src="examples/motion/each/scale.gif" width="420" alt="显形尺度：拖到 117% 时指示器隐藏，点「大」回到 130%"></a> |
+| 悬停看刻度向外展开，点击看文字翻到「已同步」。 | 拖到 117% 时预设取消选中，点「大」后读数回到 130%。 |
+| [启动器源码](templates/launcher.html) · [按钮配方](reference.md#共鸣接入按钮-resonance-link-button) | [设置源码](templates/settings.html) · [共享交互](assets/resonance.js) |
+
+| 技能冷却 · Cooldown |
+|---|
+| <a href="examples/motion/each/cooldown.gif"><img src="examples/motion/each/cooldown.gif" width="420" alt="技能冷却：第三槽 6 到 1 每秒倒数，结束后恢复亮边"></a> |
+| 点第三槽后 6 到 1 每秒倒数，数字消失后恢复亮边。 |
+| [HUD 源码](templates/hud.html) |
+
+### 按需求选案例 Pick a case
+
+按用途分组。左边是默认状态的可放大截图，右边是文件、一行提示词、一个可以试的动作，以及同一页面的其他状态。
+
+> Grouped by use. On the left a zoomable screenshot of the default state; on the right the file, a one-line prompt, one action to try, and the other states of the same page.
 
 | 截图 Screenshot | 场景 Scene |
 |---|---|
-| <a href="examples/web/settings.jpg"><img src="examples/web/settings.jpg" width="420" alt="设置面板 / Settings panel"></a> | **[templates/settings.html](templates/settings.html)**<br>设置面板：左栏分类 + 右栏设置区 + 底部操作条<br><br>提示词：「做一个游戏风格的设置面板，左栏分类、右栏设置区、底部操作条」 |
-| <a href="examples/web/launcher.jpg"><img src="examples/web/launcher.jpg" width="420" alt="启动器 / Launcher"></a> | **[templates/launcher.html](templates/launcher.html)**<br>启动器：公告时间线 + 资源下载进度 + 共鸣接入按钮<br><br>提示词：「做一个游戏启动器：公告时间线、资源下载进度、接入按钮」 |
-| <a href="examples/web/hud.jpg"><img src="examples/web/hud.jpg" width="420" alt="战斗 HUD / Combat HUD"></a> | **[templates/hud.html](templates/hud.html)**<br>战斗 HUD：等级与生命 / 能量条、罗盘、任务目标、小地图、技能栏<br><br>提示词：「做一个战斗 HUD：等级、生命能量条、罗盘、任务目标、小地图、技能栏」 |
-| <a href="examples/web/overlay.jpg"><img src="examples/web/overlay.jpg" width="420" alt="悬浮层 / Overlays"></a> | **[templates/overlay.html](templates/overlay.html)**<br>悬浮层：确认对话框、右键菜单、Toast、局部加载遮罩<br><br>提示词：「给这个页面加游戏风格的对话框、右键菜单、Toast 和局部加载遮罩」 |
+| **游戏界面 · In-game** | |
+| <a href="examples/web/hud.jpg"><img src="examples/web/hud.jpg" width="420" alt="战斗 HUD / Combat HUD"></a> | **[templates/hud.html](templates/hud.html)**<br>战斗 HUD：等级与生命 / 能量条、罗盘、任务目标、小地图、技能栏<br><br>提示词：「做一个战斗 HUD：等级、生命能量条、罗盘、任务目标、小地图、技能栏」<br><br>试试这个动作：点第三个技能槽，看扇形遮罩和每秒倒数<br>更多状态：[技能栏特写](examples/web/hud-slots.jpg) |
+| <a href="examples/web/overlay.jpg"><img src="examples/web/overlay.jpg" width="420" alt="悬浮层 / Overlays"></a> | **[templates/overlay.html](templates/overlay.html)**<br>悬浮层：确认对话框、右键菜单、Toast、局部加载遮罩<br><br>提示词：「给这个页面加游戏风格的对话框、右键菜单、Toast 和局部加载遮罩」<br><br>试试这个动作：点「操作菜单」，再点「解除」开确认框，按 Esc 关闭<br>更多状态：[操作菜单](examples/web/overlay-menu.jpg) · [确认对话框](examples/web/overlay-confirm.jpg) |
+| **工具面板 · Tool panels** | |
+| <a href="examples/web/settings.jpg"><img src="examples/web/settings.jpg" width="420" alt="设置面板 / Settings panel"></a> | **[templates/settings.html](templates/settings.html)**<br>设置面板：左栏分类 + 右栏设置区 + 底部操作条<br><br>提示词：「做一个游戏风格的设置面板，左栏分类、右栏设置区、底部操作条」<br><br>试试这个动作：把显形尺度拖到 117%，看菱形指示器消失，再点「大」回到 130%<br>更多状态：[音频分类](examples/web/settings-audio.jpg) · [117% 自定义](examples/web/settings-custom.jpg) |
+| 页首大图 [launcher.jpg](examples/web/launcher.jpg) | **[templates/launcher.html](templates/launcher.html)**<br>启动器：公告时间线 + 资源下载进度 + 共鸣接入按钮<br><br>提示词：「做一个游戏启动器：公告时间线、资源下载进度、接入按钮」<br><br>试试这个动作：点「继续下载」，看进度跑到 100% 并弹出通知<br>更多状态：[下载完成](examples/web/launcher-ready.jpg) |
 
 ### 组件画廊 Component gallery
 
@@ -35,23 +67,11 @@
 
 <a href="demo.html"><img src="examples/web/gallery.jpg" width="300" alt="组件画廊 / Component gallery"></a>
 
-### 真实操作录屏 Recording
+### 完整画廊 Full gallery
 
-共鸣接入按钮：悬停时四周刻度放射、角标括住，点击后翻到「已同步」。
+[docs/gallery.md](docs/gallery.md) 按场景串起全部截图与录屏，每条给静态预览、时长、体积和原图链接；只想看静态图的话，从那里直接跳到对应截图。
 
-> The resonance link button: hover to engage (ticks radiate, brackets close in), click to flip to "已同步 / synced".
-
-[![共鸣接入按钮 / Resonance link button](pubilc/录屏_20260804_235337.gif)](pubilc/录屏_20260804_235337.gif)
-
-## 安装 Install
-
-```bash
-npx skills add https://github.com/KTBOY/resonance-hud --skill resonance-hud
-```
-
-或者把目录复制到项目的 `.qoder/skills/`（Qoder）/ `.claude/skills/`（Claude Code）。
-
-> Or copy the directory into your project's `.qoder/skills/` (Qoder) / `.claude/skills/` (Claude Code).
+> [docs/gallery.md](docs/gallery.md) threads every screenshot and recording by scene, each with a static preview, duration, size and a link to the original; jump straight to the stills if you only want static images.
 
 ## 使用 Use
 
@@ -90,8 +110,9 @@ Skill 会在这些请求时激活，并套用令牌体系与组件配方。
 | `demo.html` | 可运行的组件画廊——用浏览器打开 / Runnable component gallery — open it in a browser |
 | `templates/` | 场景案例，每个文件一个完整页面，双击即可打开 / Scene cases, one complete page per file, open by double-clicking |
 | `assets/` | 共享样式与脚本：`resonance.css`（令牌与组件）、`resonance-link.css`（共鸣接入按钮）、`resonance.js`（开关 / 滑杆 / 分段 / 选择器 / 对话框 / 菜单 / Toast） / Shared styles and script |
-| `examples/web/` | 每个案例一张整页截图，外加组件画廊一张 / One full-page screenshot per case, plus one for the gallery |
-| `docs/` | 案例扩展计划与进度 / Case expansion plan and progress |
+| `examples/web/` | 每个案例的整页截图与状态截图，外加组件画廊一张 / Full-page and state screenshots per case, plus one for the gallery |
+| `examples/motion/` | 完整操作录屏与单项动效 GIF / Full-flow recordings and single-detail GIFs |
+| `docs/` | 案例扩展计划、完整画廊与进度 / Case expansion plan, full gallery and progress |
 
 ## 为什么做这个 Why this exists
 
