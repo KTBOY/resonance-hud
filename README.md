@@ -10,6 +10,16 @@
 
 <a href="examples/web/launcher.jpg"><img src="examples/web/launcher.jpg" width="880" alt="启动器 / Launcher"></a>
 
+## 真实操作录屏 Recording
+
+共鸣接入按钮：悬停时四周刻度放射、角标括住，点击后翻到「已同步」。
+
+> The resonance link button: hover to engage (ticks radiate, brackets close in), click to flip to "已同步 / synced".
+
+<a href="examples/motion/each/link.gif"><img src="examples/motion/each/link.gif" width="358" alt="共鸣接入按钮 / Resonance link button"></a>
+
+[启动器源码](templates/launcher.html) · [按钮配方](reference.md#共鸣接入按钮-resonance-link-button)
+
 ## 安装 Install
 
 ```bash
@@ -32,11 +42,11 @@ npx skills add https://github.com/KTBOY/resonance-hud --skill resonance-hud
 
 > Each GIF shows one detail, cropped to the action itself; click for full size. The index of every recording lives in [docs/gallery.md](docs/gallery.md).
 
-| 接入共鸣 · Resonance link | 显形尺度 · Scale |
-|---|---|
-| <a href="examples/motion/each/link.gif"><img src="examples/motion/each/link.gif" width="358" alt="共鸣接入按钮：悬停刻度放射、按下溅开、聚焦后字样翻到「已同步」"></a> | <a href="examples/motion/each/scale.gif"><img src="examples/motion/each/scale.gif" width="420" alt="显形尺度：拖到 117% 时指示器隐藏，点「大」回到 130%"></a> |
-| 悬停看刻度向外展开，点击看文字翻到「已同步」。 | 拖到 117% 时预设取消选中，点「大」后读数回到 130%。 |
-| [启动器源码](templates/launcher.html) · [按钮配方](reference.md#共鸣接入按钮-resonance-link-button) | [设置源码](templates/settings.html) · [共享交互](assets/resonance.js) |
+| 显形尺度 · Scale |
+|---|
+| <a href="examples/motion/each/scale.gif"><img src="examples/motion/each/scale.gif" width="420" alt="显形尺度：拖到 117% 时指示器隐藏，点「大」回到 130%"></a> |
+| 拖到 117% 时预设取消选中，点「大」后读数回到 130%。 |
+| [设置源码](templates/settings.html) · [共享交互](assets/resonance.js) |
 
 | 技能冷却 · Cooldown |
 |---|
@@ -52,6 +62,7 @@ npx skills add https://github.com/KTBOY/resonance-hud --skill resonance-hud
 
 | 截图 Screenshot | 场景 Scene |
 |---|---|
+| <a href="examples/real/pal7-mod-archive.jpg"><img src="examples/real/pal7-mod-archive.jpg" width="420" alt="仙剑奇侠传七 · MOD 阁 / PAL7 MOD ARCHIVE"></a> | **真实项目 · Real project**<br>仙剑奇侠传七 · MOD 阁（MOD 管理器）：左栏游戏条目与库统计，右栏当前生效卡片与 MOD 库<br><br>用这套令牌与组件搭出来的真实项目，源码不在本仓库 |
 | **游戏界面 · In-game** | |
 | <a href="examples/web/hud.jpg"><img src="examples/web/hud.jpg" width="420" alt="战斗 HUD / Combat HUD"></a> | **[templates/hud.html](templates/hud.html)**<br>战斗 HUD：等级与生命 / 能量条、罗盘、任务目标、小地图、技能栏<br><br>提示词：「做一个战斗 HUD：等级、生命能量条、罗盘、任务目标、小地图、技能栏」<br><br>试试这个动作：点第三个技能槽，看扇形遮罩和每秒倒数<br>更多状态：[技能栏特写](examples/web/hud-slots.jpg) |
 | <a href="examples/web/overlay.jpg"><img src="examples/web/overlay.jpg" width="420" alt="悬浮层 / Overlays"></a> | **[templates/overlay.html](templates/overlay.html)**<br>悬浮层：确认对话框、右键菜单、Toast、局部加载遮罩<br><br>提示词：「给这个页面加游戏风格的对话框、右键菜单、Toast 和局部加载遮罩」<br><br>试试这个动作：点「操作菜单」，再点「解除」开确认框，按 Esc 关闭<br>更多状态：[操作菜单](examples/web/overlay-menu.jpg) · [确认对话框](examples/web/overlay-confirm.jpg) |
@@ -112,6 +123,7 @@ Skill 会在这些请求时激活，并套用令牌体系与组件配方。
 | `assets/` | 共享样式与脚本：`resonance.css`（令牌与组件）、`resonance-link.css`（共鸣接入按钮）、`resonance.js`（开关 / 滑杆 / 分段 / 选择器 / 对话框 / 菜单 / Toast） / Shared styles and script |
 | `examples/web/` | 每个案例的整页截图与状态截图，外加组件画廊一张 / Full-page and state screenshots per case, plus one for the gallery |
 | `examples/motion/` | 完整操作录屏与单项动效 GIF / Full-flow recordings and single-detail GIFs |
+| `examples/real/` | 用这套设计语言做出来的真实项目截图 / Screenshots of real projects built with this design language |
 | `docs/` | 案例扩展计划、完整画廊与进度 / Case expansion plan, full gallery and progress |
 
 ## 为什么做这个 Why this exists
