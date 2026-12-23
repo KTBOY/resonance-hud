@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>共鸣仓库 · Resonance HUD</title>
+<link rel="stylesheet" href="../assets/resonance.css">
+<link rel="stylesheet" href="../assets/scenes.css">
+<style>
+main{max-width:1200px}
+
+#grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#grid svg{max-height:66px;margin:auto}
+#grid button{color:var(--edge);border:1px solid var(--edge);padding:8px;font:12px var(--latin);text-align:right}
+#grid button:hover{background:#c9ac671f}
+#grid button[aria-pressed=true]{outline:2px solid var(--gold-bright)}
+#detail svg{width:72%;margin:24px auto;color:var(--gold);background:radial-gradient(#c9ac6722,transparent 70%)}
+h3{font-size:25px;margin:10px 0}
+@media(max-width:760px){#grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main class="panel">
+<header><span class="code">RH　/　STORAGE　 /　 06</span><h1>共鸣仓库</h1></header>
+<div class="tools">
+<button class="btn" aria-pressed="true">全部</button><button class="btn">晶体</button><button class="btn">构件</button><button class="btn">记录</button>
+<input class="grow" type="search" placeholder="搜索物品名称" aria-label="名称">
+<select aria-label="排序"><option>编号顺序</option><option>数量优先</option></select></div>
+<div class="split"><section class="card"><h2>库存<small>INVENTORY</small></h2><div id="grid"></div></section>
+<section class="card"><h2>物品信息<small>DETAILS</small></h2><div id="detail" aria-live="polite"></div></section></div>
+</main>
+<script src="../assets/resonance.js"></script>
+<script>
+const $ = selector => document.querySelector(selector)
+
+const stock = Array.from({length:24},(_,id)=>({
+ id, name:['潮汐','远星','断层','霜夜','回声','极光','深海','余烬'][Math.floor(id/3)]+['晶体','构件','记录'][id%3],
+ count: 1+(id*43+17)%99, grade:(id*7+Math.floor(id/3))%3
+}))
+function icon(id){
+ const points = Array.from({length:3+id%6},(_,i)=>{
+   const a=2*Math.PI*i/(3+id%6)
+   return [50+38*Math.sin(a),50-38*Math.cos(a)].join(',')
+ }).join(' ')
+ return `<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><polygon points="${points}"/><polygon points="${points}" transform="rotate(${15+id*4} 50 50) scale(.65) translate(27 27)"/><path fill="currentColor" d="M50 40l8 10-8 10-8-10z"/></svg>`
+}
+let type=0, selected=0
+function render(){
+ const items=stock.filter(x=>(!type||x.id%3===type-1)&&x.name.includes($('input').value.trim()))
+ if($('select').selectedIndex) items.sort((a,b)=>b.count-a.count)
+ const current=items.find(x=>x.id===selected)||items[0]
+ selected=current?.id
+ $('#grid').innerHTML=items.map(x=>`<button aria-label="${x.name}" data-id="${x.id}" aria-pressed="${x===current}" style="--edge:${['#796d50','#c9ac67','#ffe5ab'][x.grade]}">${icon(x.id)}× ${x.count}</button>`).join('')
+ $('#detail').innerHTML=current ? `${icon(current.id)}<div class="code">NO. ${String(current.id+1).padStart(3,'0')}　 /　 ${['普通','精制','稀有'][current.grade]}</div><h3>${current.name}</h3><p>可用库存</p><strong class="readout">${current.count}</strong>` : '<p>没有匹配物品</p><button class="btn" id="clear">清空筛选</button>'
+ if(!current) $('#clear').onclick=()=>{ $('input').value=''; $('.tools button').click(); $('input').focus() }
+}
+document.querySelectorAll('.tools button').forEach((b,i)=>b.onclick=()=>{
+ type=i
+ document.querySelectorAll('.tools button').forEach(el=>el.setAttribute('aria-pressed',el===b))
+ render()
+})
+$('#grid').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ selected=Number(b.dataset.id)
+ render()
+ $('#grid [aria-pressed=true]').focus({preventScroll:true})
+}
+$('input').oninput=$('select').onchange=render
+render()
+</script>
+</body>
+</html>

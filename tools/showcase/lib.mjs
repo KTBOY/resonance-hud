@@ -205,6 +205,12 @@ export async function runActions(page, actions, log = () => {}) {
       const { selector, value, duration } = a.dragToValue;
       await dragRangeToValue(page, selector, value, duration || 800);
       last = await centerOf(page, selector);
+    } else if (a.point) {
+      await page.mouse.click(a.point.x, a.point.y);
+    } else if (a.right) {
+      await page.mouse.click(a.right.x, a.right.y, {button:'right'});
+    } else if (a.insert) {
+      await page.keyboard.insertText(a.insert);
     } else if (a.key) {
       await page.keyboard.press(a.key);
     } else if (a.evaluate) {
@@ -266,6 +272,7 @@ export async function pushSnapshot(page, frames, quality = 92) {
 
 export async function resolveClip(page, clip) {
   if (!clip) return null;
+  if (clip.rect) return clip.rect;
   const boxes = await page.evaluate((sels) => sels.map((s) => {
     const el = document.querySelector(s);
     if (!el) return null;

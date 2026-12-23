@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>设计对照 · Resonance HUD</title>
+<link rel="stylesheet" href="../assets/resonance.css">
+<link rel="stylesheet" href="../assets/scenes.css">
+<style>
+main{max-width:1280px}
+
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px}
+header{grid-column:1/-1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sample{background:#14161a;display:grid;place-items:center;height:80px;margin-top:6px;padding:10px}
+.sample span{color:var(--gold-bright)}
+#case0 .sample span,#case1 .sample span,#case4 .sample span{border:1px solid var(--gold);padding:8px 15px}
+#case0 [data-bad-example] span{border-radius:16px}
+#case1 span{clip-path:polygon(14px 0,100% 0,100% 100%,0 100%,0 14px)}
+#case1 .pair>div:last-child span{background:var(--gold);color:var(--bg-0)}
+#case2 [data-bad-example] input::-webkit-slider-runnable-track{clip-path:inset(0)}
+#case3 [data-bad-example] input{height:6px;overflow:hidden}
+#case4 .sample{overflow:hidden;height:60px}
+#case4 span{transform:translateY(-5px)}
+#case4 [data-bad-example] .sample{padding-top:0;align-items:start}
+#case5 [data-bad-example] span{color:#5ceafa}
+#case6 [data-bad-example] span{text-shadow:0 0 5px gold,0 0 12px gold}
+#case7 [data-bad-example] span{color:var(--gold-dim)}
+p{margin-bottom:0}
+</style>
+</head>
+<body>
+<main class="panel">
+<header><span class="code">RH　/　FIELD GUIDE</span><h1>设计对照</h1></header>
+<section class="card" id="case0"><h2>01　面板圆角<small>RULE　01</small></h2><div class="pair"><div data-bad-example><b class="code">偏差</b><div class="sample"><span>共鸣终端</span></div></div><div ><b class="code">修正</b><div class="sample"><span>共鸣终端</span></div></div></div><p>保持直角，角标与边框相接</p></section>
+<section class="card" id="case1"><h2>02　切角缺边<small>RULE　02</small></h2><div class="pair"><div data-bad-example><b class="code">偏差</b><div class="sample"><span>接入共鸣</span></div></div><div ><b class="code">修正</b><div class="sample"><span>接入共鸣</span></div></div></div><p>用实色底描出完整斜边</p></section>
+<section class="card" id="case2"><h2>03　轨道裁剪<small>RULE　03</small></h2><div class="pair"><div data-bad-example><b class="code">偏差</b><div class="sample"><input type="range" aria-label="轨道裁剪偏差" data-slider value="63"></div></div><div ><b class="code">修正</b><div class="sample"><input type="range" aria-label="轨道裁剪修正" data-slider value="63"></div></div></div><p>进度用背景绘制，保留滑块</p></section>
+<section class="card" id="case3"><h2>04　输入过矮<small>RULE　04</small></h2><div class="pair"><div data-bad-example><b class="code">偏差</b><div class="sample"><input type="range" aria-label="输入过矮偏差" data-slider value="63"></div></div><div ><b class="code">修正</b><div class="sample"><input type="range" aria-label="输入过矮修正" data-slider value="63"></div></div></div><p>给旋转后的菱形留出 22px 高度</p></section>
+<section class="card" id="case4"><h2>05　上浮被截<small>RULE　05</small></h2><div class="pair"><div data-bad-example><b class="code">偏差</b><div class="sample"><span>已选中</span></div></div><div ><b class="code">修正</b><div class="sample"><span>已选中</span></div></div></div><p>滚动区增加顶部内边距</p></section>
+<section class="card" id="case5"><h2>06　第二强调色<small>RULE　06</small></h2><div class="pair"><div data-bad-example><b class="code">偏差</b><div class="sample"><span>当前节点</span></div></div><div ><b class="code">修正</b><div class="sample"><span>当前节点</span></div></div></div><p>高亮统一使用品牌金</p></section>
+<section class="card" id="case6"><h2>07　正文泛光<small>RULE　07</small></h2><div class="pair"><div data-bad-example><b class="code">偏差</b><div class="sample"><span>参数已同步</span></div></div><div ><b class="code">修正</b><div class="sample"><span>参数已同步</span></div></div></div><p>正文保持清晰，辉光留给读数</p></section>
+<section class="card" id="case7"><h2>08　标签过暗<small>RULE　08</small></h2><div class="pair"><div data-bad-example><b class="code">偏差</b><div class="sample"><span>SIGNAL　 /　 03</span></div></div><div ><b class="code">修正</b><div class="sample"><span>SIGNAL　 /　 03</span></div></div></div><p>提高文字对比度，分割线保持原亮度</p></section>
+</main>
+<script src="../assets/resonance.js"></script>
+<script>
+const $ = selector => document.querySelector(selector)
+
+</script>
+</body>
+</html>

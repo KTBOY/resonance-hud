@@ -320,6 +320,72 @@ export const scenes = [
 
 export const batches = ['A', 'B', 'C', 'D'];
 
+// Short scene sequences use selectors for clicks and numbers for holds.
+function record(batch, source, id, steps, success, name, clip, query='', duration=[2,8]){
+ const kind=name?'gif':'jpg'
+ const local=id.startsWith('M')
+ const viewport=VP[source]||({mobile:{width:390,height:844},companion:{width:360,height:480}})[source]||{width:1440,height:840}
+ const actions=steps.map(step=>typeof step==='number'?{wait:step}:typeof step==='string'?{click:step}:step)
+ scenes.push({batch,source:'templates/'+source+'.html',id,kind,actions,success,viewport,query,note:name||id,
+   clip:clip?{selectors:[clip],margin:12}:undefined,
+   out:name?'examples/motion/'+(local?'each/':'')+name+'.gif':'examples/'+(source==='mobile'?'mobile/':'web/')+id+'.jpg',
+   encode:{width:local?480:source==='mobile'?360:800,fps:local?16:18},duration,
+   home:id==='F06',budget:id==='F06'?1400000:local?1000000:2300000})
+}
+const clickRow='.stack .pick:first-child'
+const details=['#n1',650,'#day',650]
+const openSheet=[clickRow,550]
+const confirmSync=[...openSheet,'#sync',600]
+const finish=[...confirmSync,'#yes',650]
+const filtered=['.tools button:nth-child(2)',550,'input',{key:'Backspace'},{insert:'海'},550,'#grid button',500]
+const checkDetail=()=>document.querySelector('#detail').textContent.includes('深海晶体')
+const checkSync=()=>document.querySelector('#status').textContent.includes('已同步')
+const checkGraph=()=>document.querySelector('#summary').textContent.includes('24 小时')&&document.querySelector('#n1').ariaPressed==='true'
+for(const source of ['inventory','mobile','dashboard'])record('B',source,source,[300],()=>!!document.querySelector('.pick,#grid button'))
+record('B','inventory','inventory-filtered',filtered,checkDetail)
+record('B','inventory','inventory-empty',['input',{key:'x'},350],()=>!!document.querySelector('#clear'))
+record('B','mobile','mobile-sheet',openSheet,()=>document.querySelector('#sheet').open)
+record('B','mobile','mobile-confirm',confirmSync,()=>document.querySelector('#verify').open)
+record('B','mobile','mobile-done',finish,checkSync)
+record('B','dashboard','dashboard-detail',details,checkGraph)
+record('B','inventory','F05',filtered,checkDetail,'inventory')
+record('B','mobile','F06',finish,checkSync,'mobile')
+record('B','dashboard','F07',details,checkGraph,'dashboard')
+record('B','mobile','M12',[...openSheet,600,'#back',400],()=>!document.querySelector('#sheet').open,'sheet')
+record('B','dashboard','M13',['#n1',800,'#n2',500],()=>document.querySelector('#n2').ariaPressed==='true','readout','#meter')
+
+const equipment=['[data-id="1"]',550,'#equip',700]
+const synced=()=>document.querySelector('.readout').textContent==='已同步'
+const startFailed='?state=failed'
+for(const source of ['character','terminal','companion'])record('C',source,source,[400],()=>!!document.querySelector('.readout').textContent)
+record('C','character','character-compare',equipment,()=>!document.querySelector('#undo').disabled)
+record('C','terminal','terminal-failed',[400],()=>!document.querySelector('#retry').disabled,null,null,startFailed)
+record('C','terminal','terminal-synced',[400],synced,null,null,'?state=synced')
+record('C','companion','companion-expanded',['#toggle',350],()=>!document.querySelector('#controls').hidden)
+record('C','character','F08',[...equipment,'#undo',550],()=>document.querySelector('#undo').disabled&&document.querySelector('#name').textContent==='霁川','character')
+record('C','terminal','F09',['#retry',2500],synced,'terminal',null,startFailed)
+record('C','companion','F10',['#toggle',400,{dragToValue:{selector:'input',value:82}},450,'#toggle',350],()=>document.querySelector('output').textContent==='82 dB'&&document.querySelector('#controls').hidden,'companion')
+record('C','terminal','M14',['.tools button:nth-child(2)',900],()=>!document.querySelector('#retry').disabled,'panel','.card')
+
+record('D','settings','M04',['#qualitySeg [data-v="60"]',650,'#qualitySeg [data-v="144"]',600],()=>document.querySelector('#qualityHint').textContent.includes('144'),'segment','section:has(> #qualitySeg)')
+record('D','settings','M05',['[data-switch]',600,'[data-switch]',500],()=>document.querySelector('[data-switch]').ariaChecked==='true','switch','[data-switch]')
+scenes.at(-1).clip.margin=42
+record('D','launcher','M06',['#dlBtn',650,'#dlBtn',650,'#dlBtn',650],()=>document.querySelector('#dlBtn').textContent==='暂停','download','.l-main > section:nth-child(2)')
+record('D','hud','M07',[2900],()=>!!document.querySelector('.sweep'),'sweep','.minimap')
+const clean='?state=clean'
+record('D','overlay','M08',['[data-dialog-open]',2200,{key:'Escape'},350],()=>document.querySelector('.scrim').hidden,'dialog',null,clean)
+scenes.at(-1).clip={rect:{x:470,y:220,width:500,height:280}}
+record('D','overlay','M09',[{move:{x:680,y:300}},{right:{x:680,y:300}},900,{move:{x:620,y:300}},{point:{x:620,y:300}},500],()=>document.querySelector('.menu').hidden,'menu',null,clean)
+scenes.at(-1).clip={rect:{x:585,y:260,width:340,height:220}}
+record('D','overlay','M10',['#toastBtn',3600],()=>!document.querySelector('.toast'),'toast',null,clean)
+scenes.at(-1).clip={rect:{x:1000,y:0,width:380,height:130}}
+record('D','overlay','M11',['.item[data-id=b]',550,'.item[data-id=c]',550],()=>document.querySelector('.item.active').dataset.id==='c','picker','.picker',clean)
+record('D','motion','motion',[1600],()=>document.querySelectorAll('.replay').length===14)
+record('D','antipatterns','antipatterns',[350],()=>document.querySelectorAll('[data-bad-example]').length===8)
+
+
+
+
 export function pickScenes({ ids = [], batch = null, all = false, only = null } = {}) {
   let list = all ? scenes : scenes.filter((s) => (batch ? s.batch === batch : false));
   if (ids.length) {
@@ -330,4 +396,5 @@ export function pickScenes({ ids = [], batch = null, all = false, only = null } 
   }
   if (only) list = list.filter((s) => s.kind === only);
   return list;
+
 }

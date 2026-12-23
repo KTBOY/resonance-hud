@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>共鸣监测 · Resonance HUD</title>
+<link rel="stylesheet" href="../assets/resonance.css">
+<link rel="stylesheet" href="../assets/scenes.css">
+<style>
+main{max-width:1280px}
+.readout{font-size:44px} .card svg{width:100%;margin:30px 0}
+</style>
+</head>
+<body>
+<main class="panel">
+<header><span class="code">RH　/　TELEMETRY　 /　 03</span><h1>共鸣监测</h1></header>
+<div class="split"><section class="card"><h2>信号强度<small>SIGNAL　 /　 dB</small></h2>
+<div class="tools"><button class="btn">近 1 小时</button><button class="btn" id="day">近 24 小时</button></div>
+<svg viewBox="0 0 720 300" aria-label="采样曲线" role="img">
+<defs><pattern id="lines" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#c9ac6733"/></pattern><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#c9ac6766"/><stop offset="1" stop-color="#c9ac6700"/></linearGradient></defs>
+<rect width="720" height="300" fill="url(#lines)"/><polygon fill="url(#fade)"/><polyline stroke="#e6cf95" stroke-width="2" fill="none"/></svg>
+<p id="summary" aria-live="polite"></p></section>
+<aside class="stack"><section class="card" id="meter"><h2>实时读数<small>LIVE</small></h2><strong class="readout" aria-hidden="true"></strong><p id="peak"></p></section>
+<section class="card stack"><h2>观测点<small>STATIONS</small></h2><button class="pick" id="n0"><b class="code">01</b>北岸风塔</button><button class="pick" id="n1"><b class="code">02</b>寒潮断面</button><button class="pick" id="n2"><b class="code">03</b>浮岛航标</button></section></aside></div>
+</main>
+<script src="../assets/resonance.js"></script>
+<script>
+const $ = selector => document.querySelector(selector)
+
+let node=0,period=0,frame
+function render(){
+ const values=Array.from({length:49},(_,i)=>Math.round(48+node*9+17*Math.sin(i*(.31+period*.4)+node)+9*Math.cos(i*2.1+period)))
+ const points=values.map((v,i)=>i*15+','+(300-v*3)).join(' ')
+ $('polyline').setAttribute('points',points)
+ $('polygon').setAttribute('points','0,300 '+points+' 720,300')
+ const target=values.at(-1),peak=Math.max(...values)
+ $('#peak').textContent='峰值 '+peak+' dB　 /　'+(peak>=80?'超出阈值':'正常')
+ $('#summary').textContent=$('#n'+node).textContent+'　 /　'+(period?24:1)+' 小时　 /　当前 '+target+' dB　 /　最低 '+Math.min(...values)+' dB'
+ const start=performance.now(),from=parseInt($('.readout').textContent)||target
+ cancelAnimationFrame(frame)
+ function tick(now){
+   const t=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.min(1,(now-start)/280)
+   $('.readout').textContent=Math.round(from+(target-from)*t)+' dB'
+   if(t<1)frame=requestAnimationFrame(tick)
+ }
+ tick(start)
+ for(const group of ['.pick','.btn'])document.querySelectorAll(group).forEach((b,i)=>{
+   b.setAttribute('aria-pressed',i===(group==='.pick'?node:period))
+   b.onclick=()=>{if(group==='.pick')node=i;else period=i;render()}
+ })
+}
+render()
+</script>
+</body>
+</html>

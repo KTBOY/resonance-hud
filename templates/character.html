@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>共鸣者档案 · Resonance HUD</title>
+<link rel="stylesheet" href="../assets/resonance.css">
+<link rel="stylesheet" href="../assets/scenes.css">
+<style>
+main{max-width:1200px}
+.split{grid-template-columns:1fr 1fr}.portrait{background:radial-gradient(var(--c),transparent 73%)}.portrait svg{width:100%;max-height:360px;color:var(--gold-bright)}h3{text-align:center;font-size:30px;letter-spacing:12px}.tools{margin:18px 0 0}.tools .item{width:120px;height:46px}#stats{margin-bottom:36px}
+</style>
+</head>
+<body>
+<main class="panel">
+<header><span class="code">RH　/　PERSONNEL　 /　 02</span><h1>共鸣者档案</h1></header>
+<div class="split">
+<section class="card portrait"><span class="code">RESONATOR　 /　 <span id="serial"></span></span>
+<svg viewBox="0 0 400 400" aria-hidden="true"><g stroke="currentColor" fill="none"><path d="M200 0L380 200 200 390 20 200Z M0 200H400M200 0V400"/><circle cx="200" cy="200" r="146" stroke-dasharray="1 6" stroke-width="10"/></g>
+<path fill="#181a20" stroke="currentColor" d="M80 365l23-80 61-35 8-36-31-31 8-73 42-26 54 22 15 64-35 48 12 38 60 30 25 79Z"/><path fill="currentColor" opacity=".45" d="M141 183l8-73 42-26 54 22-61 25-10 46zm23 67 36 76 37-70-37 22z"/></svg>
+<h3 id="name"></h3></section>
+<section class="card"><h2>能力参数<small>ATTRIBUTES</small></h2><div id="stats" aria-live="polite"></div>
+<h2>装备试配<small>LOADOUT</small></h2><div class="stack"><button class="pick" id="equip">同频增幅器<span>预览差值</span></button><button class="btn" id="undo" disabled>取消试配</button></div></section>
+</div><div class="tools" data-picker><button data-id="0" class="item btn">遥光</button><button data-id="1" class="item btn">霁川</button><button data-id="2" class="item btn">溯星</button></div>
+</main>
+<script src="../assets/resonance.js"></script>
+<script>
+const $ = selector => document.querySelector(selector)
+
+let index=0,preview=false
+function paint(){
+ const person=document.querySelectorAll('.item')[index]
+ $('#name').textContent=person.textContent
+ $('#serial').textContent='0'+(index+1)
+ $('.portrait').style.setProperty('--c',['#c9ac67','#689fba','#b38889'][index])
+ $('#stats').innerHTML=['声压','共振','稳定'].map((label,i)=>{
+   const base=[[63,52,85],[77,68,54],[55,79,67]][index][i]
+   const value=base+(preview?[12,6,-4][i]:0)
+   return `<p>${label}　<strong class="readout">${value}</strong>　${preview?'原值 '+base+' / '+(value>base?'+':'')+(value-base):''}</p><div class="bar"><i style="--p:${value/100}"></i></div>`
+ }).join('')
+ $('#undo').disabled=!preview
+ for(const el of document.querySelectorAll('.item'))el.setAttribute('aria-pressed',el===person)
+}
+$('[data-picker]').addEventListener('change',e=>{index=Number(e.detail.id);preview=false;paint()})
+$('#equip').onclick=()=>{preview=true;paint()}
+$('#undo').onclick=()=>{preview=false;paint();$('#equip').focus()}
+paint()
+</script>
+</body>
+</html>

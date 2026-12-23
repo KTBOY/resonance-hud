@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>动效样张 · Resonance HUD</title>
+<link rel="stylesheet" href="../assets/resonance.css">
+<link rel="stylesheet" href="../assets/scenes.css">
+<link rel="stylesheet" href="../assets/resonance-link.css">
+<style>
+main{max-width:1280px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:14px;margin:16px 0 32px}
+.stage{display:flex;align-items:center;justify-content:center;gap:14px;position:relative;height:162px;margin-bottom:14px;background:#111317;overflow:hidden;padding:12px}
+.stage .menu,.stage .dialog{position:relative;width:auto;padding:16px}
+.stage .seg,.stage .bar{width:90%;margin:0}
+.stage .minimap{width:132px;height:132px;display:grid;place-items:center}
+.stage .item{height:50px}
+.stage .toasts{right:auto;top:auto;max-width:95%}
+.plate{background:#25272b;border-top:1px solid var(--gold);padding:20px}
+#sheet .plate{align-self:end;width:100%}
+a{color:var(--gold-bright);font-size:12px}
+.reduce{display:none}
+@media(min-width:860px){.grid:has(>section:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.reduce{display:block}}
+</style>
+</head>
+<body>
+<main class="panel">
+<header><span class="code">RH　/　MOTION INDEX</span><h1>动效样张</h1></header>
+<p class="reduce">系统已开启减少动态效果，装饰动画将跳至结束状态。</p><div class="between"><h2>入场与读数<small>SIGNAL</small></h2><button class="btn group">本组重放</button></div><div class="grid">
+<section class="card" id="panel"><h2>面板入场<small>PANEL</small></h2><div class="stage"><div class="plate">终端已连接</div></div><div class="between"><a href="terminal.html">terminal　 /　280 ms</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="readout"><h2>读数落定<small>READOUT</small></h2><div class="stage"><strong class="readout">69 dB</strong></div><div class="between"><a href="dashboard.html">dashboard　 /　280 ms</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="link"><h2>共鸣接入<small>LINK</small></h2><div class="stage">        <button class="rlink">
+          <div class="rlink-bg"></div>
+          <svg class="rlink-splash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 342 208"
+            height="208" width="342">
+            <path stroke-linecap="round" stroke-width="3"
+              d="M54.1054 99.7837C54.1054 99.7837 40.0984 90.7874 26.6893 97.6362C13.2802 104.485 1.5 97.6362 1.5 97.6362">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M285.273 99.7841C285.273 99.7841 299.28 90.7879 312.689 97.6367C326.098 104.486 340.105 95.4893 340.105 95.4893">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M281.133 64.9917C281.133 64.9917 287.96 49.8089 302.934 48.2295C317.908 46.6501 319.712 36.5272 319.712 36.5272">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M281.133 138.984C281.133 138.984 287.96 154.167 302.934 155.746C317.908 157.326 319.712 167.449 319.712 167.449">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M230.578 57.4476C230.578 57.4476 225.785 41.5051 236.061 30.4998C246.337 19.4945 244.686 12.9998 244.686 12.9998">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M230.578 150.528C230.578 150.528 225.785 166.471 236.061 177.476C246.337 188.481 244.686 194.976 244.686 194.976">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M170.392 57.0278C170.392 57.0278 173.89 42.1322 169.571 29.54C165.252 16.9478 168.751 2.05227 168.751 2.05227">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M170.392 150.948C170.392 150.948 173.89 165.844 169.571 178.436C165.252 191.028 168.751 205.924 168.751 205.924">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M112.609 57.4476C112.609 57.4476 117.401 41.5051 107.125 30.4998C96.8492 19.4945 98.5 12.9998 98.5 12.9998">
+            </path>
+            <path stroke-linecap="round" stroke-width="3"
+              d="M112.609 150.528C112.609 150.528 117.401 166.471 107.125 177.476C96.8492 188.481 98.5 194.976 98.5 194.976">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M62.2941 64.9917C62.2941 64.9917 55.4671 49.8089 40.4932 48.2295C25.5194 46.6501 23.7159 36.5272 23.7159 36.5272">
+            </path>
+            <path stroke-linecap="round" stroke-width="3" stroke-opacity="0.3"
+              d="M62.2941 145.984C62.2941 145.984 55.4671 161.167 40.4932 162.746C25.5194 164.326 23.7159 174.449 23.7159 174.449">
+            </path>
+          </svg>
+          <div class="rlink-wrap">
+            <svg class="rlink-path" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 221 42" height="42"
+              width="221">
+              <path stroke-linecap="round" stroke-width="3"
+                d="M182.7 2 H211 L219 10 V32 L211 40 H10 L2 32 V10 L10 2 H47.9"></path>
+            </svg>
+            <div class="rlink-outline"></div>
+            <div class="rlink-content">
+              <span class="rlink-c1">
+                <span data-label="接" style="--i:1">接</span>
+                <span data-label="入" style="--i:2">入</span>
+                <span data-label="共" style="--i:3">共</span>
+                <span data-label="鸣" style="--i:4">鸣</span>
+              </span>
+              <div class="rlink-arrow">
+                <div></div>
+              </div>
+              <span class="rlink-c2">
+                <span data-label="已" style="--i:1">已</span>
+                <span data-label="同" style="--i:2">同</span>
+                <span data-label="步" style="--i:3">步</span>
+              </span>
+            </div>
+          </div>
+        </button>
+</div><div class="between"><a href="launcher.html">launcher　 /　悬停与聚焦 · 1.8 s</a><button class="btn replay">重放</button></div></section>
+</div>
+<div class="between"><h2>控件反馈<small>INPUT</small></h2><button class="btn group">本组重放</button></div><div class="grid">
+<section class="card" id="scale"><h2>尺度跟随<small>SCALE</small></h2><div class="stage"><input aria-label="尺度" type="range" data-slider data-readout="#value" min="30" max="150" value="100"><output id="value"></output></div><div class="between"><a href="settings.html">settings　 /　连续输入</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="segment"><h2>画质分段<small>SEGMENT</small></h2><div class="stage"><div class="seg" data-seg style="--n:3"><span class="pill"></span><button data-v="60">性能</button><button data-v="90">均衡</button><button data-v="144">极致</button></div></div><div class="between"><a href="settings.html">settings　 /　280 ms</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="switch"><h2>切角拨杆<small>SWITCH</small></h2><div class="stage"><button data-switch class="switch" aria-label="特效" aria-checked="false" role="switch"></button></div><div class="between"><a href="settings.html">settings　 /　200 ms</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="picker"><h2>选择器<small>PICKER</small></h2><div class="stage"><div data-picker class="picker"><button data-id="0" class="item active"><span class="cn"></span><span class="cn"></span><span class="cn"></span><span class="cn"></span>主体 · 甲</button><button data-id="1" class="item "><span class="cn"></span><span class="cn"></span><span class="cn"></span><span class="cn"></span>主体 · 乙</button><button data-id="2" class="item "><span class="cn"></span><span class="cn"></span><span class="cn"></span><span class="cn"></span>主体 · 丙</button></div></div><div class="between"><a href="overlay.html">overlay　 /　200 ms</a><button class="btn replay">重放</button></div></section>
+</div>
+<div class="between"><h2>浮层反馈<small>OVERLAYS</small></h2><button class="btn group">本组重放</button></div><div class="grid">
+<section class="card" id="dialog"><h2>确认浮层<small>DIALOG</small></h2><div class="stage"><div class="dialog">确认同步参数？</div></div><div class="between"><a href="overlay.html">overlay　 /　280 ms</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="menu"><h2>操作菜单<small>MENU</small></h2><div class="stage"><div class="menu">同步参数<br>恢复默认</div></div><div class="between"><a href="overlay.html">overlay　 /　150 ms</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="toast"><h2>通知进出<small>TOAST</small></h2><div class="stage"><div id="toasts" class="toasts"></div><span>参数已同步</span></div><div class="between"><a href="overlay.html">overlay　 /　280 / 150 ms</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="sheet"><h2>底部抽屉<small>SHEET</small></h2><div class="stage"><div class="plate">接收记录　 /　详情</div></div><div class="between"><a href="mobile.html">mobile　 /　280 ms</a><button class="btn replay">重放</button></div></section>
+</div>
+<div class="between"><h2>持续状态<small>STATUS</small></h2><button class="btn group">本组重放</button></div><div class="grid">
+<section class="card" id="download"><h2>下载进度<small>DOWNLOAD</small></h2><div class="stage"><div class="bar"><i style="--p:.68"></i></div><output>68%</output></div><div class="between"><a href="launcher.html">launcher　 /　120 ms / 1%</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="sweep"><h2>地图扫描<small>SWEEP</small></h2><div class="stage"><div class="minimap"><span class="sweep"></span><i class="diamond"></i></div></div><div class="between"><a href="hud.html">hud　 /　线性 · 4 s</a><button class="btn replay">重放</button></div></section>
+<section class="card" id="cooldown"><h2>技能冷却<small>COOLDOWN</small></h2><div class="stage"><div class="slot ready">突进<span class="cd" hidden></span></div></div><div class="between"><a href="hud.html">hud　 /　每秒更新</a><button class="btn replay">重放</button></div></section>
+</div>
+</main>
+<script src="../assets/resonance.js"></script>
+<script>
+const $ = selector => document.querySelector(selector)
+
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function play(card){
+ const stage=card.querySelector('.stage'), sample=stage.firstElementChild
+ clearInterval(card.timer)
+ function count(start,end,ms,paint){
+   let value=start
+   paint(value)
+   card.timer=setInterval(()=>{
+     value+=Math.sign(end-start)
+     paint(value)
+     if(value===end) clearInterval(card.timer)
+   },ms)
+ }
+ switch(card.id){
+   case 'link':
+     sample.getAnimations({subtree:true}).forEach(a=>{a.currentTime=0})
+     break
+   case 'readout':
+     if(!reduced.matches)count(41,69,10,v=>sample.textContent=v+' dB')
+     break
+   case 'scale':
+     sample.value=sample.value==='130'?75:130
+     sample.dispatchEvent(new Event('input'))
+     break
+   case 'switch':sample.click();break
+   case 'segment':case 'picker':{
+     const items=[...sample.querySelectorAll('button')]
+     items[(items.indexOf(sample.querySelector('.active'))+1)%items.length].click()
+     break
+   }
+   case 'download':
+     count(68,100,120,v=>{
+       sample.firstElementChild.style.setProperty('--p',v/100)
+       sample.nextElementSibling.textContent=v+'%'
+     })
+     break
+   case 'cooldown':
+     count(6,0,1000,v=>{
+       const cd=sample.querySelector('.cd')
+       cd.hidden=!v
+       cd.textContent=v
+       cd.style.setProperty('--cd',v/6)
+       sample.classList.toggle('ready',!v)
+     })
+     break
+   case 'toast':
+     sample.replaceChildren()
+     Resonance.toast({title:'参数已同步',latin:'SYNCED',text:'当前分类的更改已写入配置'})
+     break
+   default:
+     sample.getAnimations({subtree:true}).forEach(a=>{a.currentTime=0})
+     if(!reduced.matches && card.id!=='sweep'){
+       const y={sheet:'100%',menu:'-4px'}[card.id]||'8px'
+       sample.animate([{opacity:0,transform:'translateY('+y+')'},{opacity:1,transform:'none'}],
+         {duration:card.id==='menu'?150:280,easing:'cubic-bezier(.32,.72,.24,1)'})
+     }
+ }
+}
+for(const b of document.querySelectorAll('.replay'))b.onclick=()=>play(b.closest('section'))
+for(const b of document.querySelectorAll('.group'))b.onclick=()=>b.parentElement.nextElementSibling.querySelectorAll('section').forEach(play)
+</script>
+</body>
+</html>

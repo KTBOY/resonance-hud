@@ -54,6 +54,12 @@ npx skills add https://github.com/KTBOY/resonance-hud --skill resonance-hud
 | 点第三槽后 6 到 1 每秒倒数，数字消失后恢复亮边。 |
 | [HUD 源码](templates/hud.html) |
 
+### 手机同步 Mobile sync
+
+<a href="examples/motion/mobile.gif"><img src="examples/motion/mobile.gif" width="245" alt="从列表打开抽屉，确认同步，再回到列表"></a>
+
+[四个静态状态](docs/gallery.md#手机终端-mobile) · [14 段局部动效](docs/motion.md) · [可重放样张](templates/motion.html)
+
 ### 按需求选案例 Pick a case
 
 按用途分组。左边是默认状态的可放大截图，右边是文件、一行提示词、一个可以试的动作，以及同一页面的其他状态。
@@ -69,6 +75,18 @@ npx skills add https://github.com/KTBOY/resonance-hud --skill resonance-hud
 | **工具面板 · Tool panels** | |
 | <a href="examples/web/settings.jpg"><img src="examples/web/settings.jpg" width="420" alt="设置面板 / Settings panel"></a> | **[templates/settings.html](templates/settings.html)**<br>设置面板：左栏分类 + 右栏设置区 + 底部操作条<br><br>提示词：「做一个游戏风格的设置面板，左栏分类、右栏设置区、底部操作条」<br><br>试试这个动作：把显形尺度拖到 117%，看菱形指示器消失，再点「大」回到 130%<br>更多状态：[音频分类](examples/web/settings-audio.jpg) · [117% 自定义](examples/web/settings-custom.jpg) |
 | 页首大图 [launcher.jpg](examples/web/launcher.jpg) | **[templates/launcher.html](templates/launcher.html)**<br>启动器：公告时间线 + 资源下载进度 + 共鸣接入按钮<br><br>提示词：「做一个游戏启动器：公告时间线、资源下载进度、接入按钮」<br><br>试试这个动作：点「继续下载」，看进度跑到 100% 并弹出通知<br>更多状态：[下载完成](examples/web/launcher-ready.jpg) |
+| **游戏界面 · In-game** | |
+| <a href="examples/web/inventory.jpg"><img src="examples/web/inventory.jpg" width="390" alt="共鸣仓库"></a> | **[共鸣仓库 · Inventory](templates/inventory.html)**<br>「做一个支持搜索、筛选、排序的物品仓库」<br><br>选择晶体，搜索「海」，再清空筛选。<br>[操作录屏](examples/motion/inventory.gif) · [画廊](docs/gallery.md#共鸣仓库-inventory) |
+| <a href="examples/web/character.jpg"><img src="examples/web/character.jpg" width="390" alt="共鸣者档案"></a> | **[共鸣者档案 · Character](templates/character.html)**<br>「做一个能对比装备属性的角色档案」<br><br>切到霁川，预览同频增幅器后取消。<br>[操作录屏](examples/motion/character.gif) · [画廊](docs/gallery.md#共鸣者档案-character) |
+| **工具面板 · Tools** | |
+| <a href="examples/web/dashboard.jpg"><img src="examples/web/dashboard.jpg" width="390" alt="共鸣监测"></a> | **[共鸣监测 · Dashboard](templates/dashboard.html)**<br>「做一个能切换节点的监测看板」<br><br>选寒潮断面，切换到近 24 小时。<br>[操作录屏](examples/motion/dashboard.gif) · [画廊](docs/gallery.md#共鸣监测-dashboard) |
+| <a href="examples/web/terminal.jpg"><img src="examples/web/terminal.jpg" width="390" alt="连接终端"></a> | **[连接终端 · Terminal](templates/terminal.html)**<br>「做一个支持失败重试的连接页」<br><br>选授权失败，再重新连接。<br>[操作录屏](examples/motion/terminal.gif) · [画廊](docs/gallery.md#连接终端-terminal) |
+| **小屏 · Compact** | |
+| <a href="examples/mobile/mobile.jpg"><img src="examples/mobile/mobile.jpg" width="180" alt="手机终端"></a> | **[手机终端 · Mobile](templates/mobile.html)**<br>「做一个带底部抽屉的手机记录列表」<br><br>点北岸风塔，确认同步后返回列表。<br>[操作录屏](examples/motion/mobile.gif) · [画廊](docs/gallery.md#手机终端-mobile) |
+| <a href="examples/web/companion.jpg"><img src="examples/web/companion.jpg" width="390" alt="桌面伴侣"></a> | **[桌面伴侣 · Companion](templates/companion.html)**<br>「做一个能收起快捷设置的桌面小窗」<br><br>展开调整声压，收起后核对读数。<br>[操作录屏](examples/motion/companion.gif) · [画廊](docs/gallery.md#桌面伴侣-companion) |
+| **教学 · Guides** | |
+| [动效样张整页图](examples/web/motion.jpg) | **[动效样张 · Motion](templates/motion.html)**<br>「做一页可重放的 HUD 动效样张」<br><br>重放一组动效，再聚焦接入按钮。<br>[动效索引](docs/motion.md) · [画廊](docs/gallery.md#动效样张-motion) |
+| [设计对照整页图](examples/web/antipatterns.jpg) | **[设计对照 · Design review](templates/antipatterns.html)**<br>「并排展示常见 HUD 错误和修法」<br><br>对比滑块、切角和文字对比度。<br>[动效索引](docs/motion.md) · [画廊](docs/gallery.md#设计对照-design-review) |
 
 ### 组件画廊 Component gallery
 
@@ -110,6 +128,14 @@ Skill 会在这些请求时激活，并套用令牌体系与组件配方。
 | [templates/launcher.html](templates/launcher.html) | 公告时间线；资源下载进度（点「继续下载」跑到 100% 并推 Toast）；共鸣接入按钮 |
 | [templates/hud.html](templates/hud.html) | 等级与生命 / 能量条、罗盘、任务目标、小地图；点技能槽重新进入冷却，数字每秒倒数 |
 | [templates/overlay.html](templates/overlay.html) | 确认对话框（Esc 关闭）；场景内右键或点「操作菜单」开菜单；Toast；局部加载遮罩 |
+| [templates/inventory.html](templates/inventory.html) | 选择晶体，搜索「海」，再清空筛选 |
+| [templates/character.html](templates/character.html) | 切到霁川，预览同频增幅器后取消 |
+| [templates/dashboard.html](templates/dashboard.html) | 选寒潮断面，切换到近 24 小时 |
+| [templates/terminal.html](templates/terminal.html) | 选授权失败，再重新连接 |
+| [templates/mobile.html](templates/mobile.html) | 点北岸风塔，确认同步后返回列表 |
+| [templates/companion.html](templates/companion.html) | 展开调整声压，收起后核对读数 |
+| [templates/motion.html](templates/motion.html) | 重放一组动效，再聚焦接入按钮 |
+| [templates/antipatterns.html](templates/antipatterns.html) | 对比滑块、切角和文字对比度 |
 | [demo.html](demo.html) | 组件画廊：完整面板、孤立组件、共鸣接入按钮 |
 
 ## 内容清单 What's inside

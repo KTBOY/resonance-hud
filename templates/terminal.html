@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>共鸣终端 · Resonance HUD</title>
+<link rel="stylesheet" href="../assets/resonance.css">
+<link rel="stylesheet" href="../assets/scenes.css">
+<style>
+main{max-width:960px}
+.card{text-align:center;padding:36px;animation:rh-power 280ms var(--ease)}#signal{padding:48px 0}.tools{margin:18px 0 0}#retry{margin-top:32px}
+</style>
+</head>
+<body>
+<main class="panel">
+<header><span class="code">RH　/　LINK STATUS　 /　 01</span><h1>共鸣终端</h1></header>
+<section class="card"><h2>连接状态<small>HANDSHAKE</small></h2><div id="signal" aria-live="polite"><strong class="readout"></strong><p></p></div>
+<div class="bar"><i></i></div><div class="between code"><span>01　识别</span><span>02　校验</span><span>03　同步</span></div>
+<button id="retry" class="btn">重新连接</button></section>
+<div class="tools"><button class="btn">连接中</button><button class="btn">授权失败</button><button class="btn">已同步</button></div>
+</main>
+<script src="../assets/resonance.js"></script>
+<script>
+const $ = selector => document.querySelector(selector)
+
+let timer
+function show(state){
+ clearTimeout(timer)
+ const i=['connecting','failed','synced'].indexOf(state)
+ $('.card').getAnimations().forEach(animation=>animation.cancel())
+ $('.card').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
+   {duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:280,easing:'cubic-bezier(.32,.72,.24,1)'})
+ $('.readout').textContent=['连接中','授权失败','已同步'][i]
+ $('p').textContent=['正在识别观测站信号','演示授权码已过期，请重新连接','演示授权码　RH-8039'][i]
+ $('.bar i').style.setProperty('--p',[.25,.58,1][i])
+ $('#retry').disabled=i!==1
+ document.querySelectorAll('.tools button').forEach((b,j)=>{
+   b.setAttribute('aria-pressed',i===j)
+   b.onclick=()=>show(['connecting','failed','synced'][j])
+ })
+}
+$('#retry').onclick=()=>{
+ show('connecting')
+ timer=setTimeout(()=>{
+   $('p').textContent='正在校验演示授权码'
+   $('.bar i').style.setProperty('--p',.66)
+   timer=setTimeout(()=>show('synced'),1050)
+ },1050)
+}
+const initial=new URLSearchParams(location.search).get('state')
+show(['failed','synced'].includes(initial)?initial:'connecting')
+</script>
+</body>
+</html>

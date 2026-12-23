@@ -1,0 +1,33 @@
+/* Layout for standalone scene examples */
+body { display:grid; place-items:center; padding:30px; --cream-dim:#bbb9ad; }
+main { width:100%; padding:32px; min-width:0 }
+header { margin-bottom:24px; border-bottom:1px solid var(--hair); padding-bottom:18px; position:relative }
+header::after { content:""; position:absolute; bottom:-4px; left:0; width:7px; height:7px; background:var(--gold); transform:rotate(45deg) }
+h1 { letter-spacing:.16em; font-size:30px }
+.code, h2 small, .en { color:var(--gold-bright); font: 11px/1.6 var(--latin); letter-spacing:2px }
+h2 { display:flex; gap:12px; align-items:center; font-size:14px; letter-spacing:1.5px; margin-bottom:18px }
+h2::before { content:""; width:3px; height:12px; background:var(--gold) }
+h2 small { margin-left:auto }
+.card { padding:22px }
+.split { display:grid; grid-template-columns:2fr 1fr; gap:16px }
+.tools { display:flex; gap:8px; align-items:center; margin-bottom:16px; flex-wrap:wrap }
+.tools>* { min-height:38px }
+p, label { color:#c9c8bd; margin:12px 0 }
+input[type=search],select { background:#18191b; color:var(--cream); border:1px solid var(--hair); padding:8px }
+button.pick { display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:16px; border:1px solid var(--hair); background:#10121466; transition:background .2s,border-color .2s }
+.pick:hover,.btn:hover { border-color:var(--gold) }
+button[aria-pressed=true],button[aria-current=true] { background:linear-gradient(110deg,#c9ac672a,transparent); color:var(--gold-bright); border-color:var(--gold); box-shadow:inset 3px 0 var(--gold) }
+.pick span:last-child { margin-left:auto }
+.bar { margin:8px 0 20px }
+dialog { margin:auto; color:var(--cream); padding:24px; background:#1b1e23; border:1px solid var(--gold); width:min(370px,95%) }
+dialog::backdrop { background:#090b10bf }
+body:has(dialog[open]) { overflow:hidden }
+@media(max-width:760px){
+  body{padding:0}
+  main,.card{padding:18px}
+  .split{grid-template-columns:1fr}
+  h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

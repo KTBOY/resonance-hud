@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>随行终端 · Resonance HUD</title>
+<link rel="stylesheet" href="../assets/resonance.css">
+<link rel="stylesheet" href="../assets/scenes.css">
+<style>
+main{max-width:360px}
+.readout{font-size:26px}#controls .between{margin-top:18px}body{padding:8px}
+</style>
+</head>
+<body>
+<main class="panel">
+<header><span class="code">RH　/　COMPANION</span><h1>随行终端</h1></header>
+<section class="card"><h2>声压<small>AMPLITUDE</small></h2>
+<div class="between"><output class="readout"></output><button class="btn" id="toggle" aria-expanded="false" aria-controls="controls">展开</button></div>
+<div id="controls" hidden><p>输出电平</p><input type="range" value="52" data-slider aria-label="声压">
+<div class="between">静音<button class="switch" role="switch" aria-label="静音" aria-checked="false" data-switch></button></div></div></section>
+</main>
+<script src="../assets/resonance.js"></script>
+<script>
+const $ = selector => document.querySelector(selector)
+
+$('#toggle').onclick=e=>{
+ const hidden=$('#controls').hidden=!$('#controls').hidden
+ e.currentTarget.textContent=hidden?'展开':'收起'
+ e.currentTarget.setAttribute('aria-expanded',!hidden)
+}
+function update(){
+ $('output').textContent=$('.switch').ariaChecked==='true'?'静音':$('input').value+' dB'
+}
+$('input').oninput=update
+$('.switch').addEventListener('change',update)
+update()
+</script>
+</body>
+</html>

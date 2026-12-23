@@ -291,3 +291,22 @@ el.style.setProperty('--c', item.color);
 
 - 完整组件配方（标题栏、选择器、开关、页脚、分段控件）—— [reference.md](reference.md)
 - 可运行的组件画廊 —— [demo.html](demo.html)
+
+## 案例地图
+
+按需求打开对应模板，保留相邻的 [assets](assets/) 目录。新案例还引用 [scenes.css](assets/scenes.css)。交互按需使用，无需服务器。
+
+| 需求 | 模板 | 先看哪些组件 |
+|---|---|---|
+| 调整画质和声压 | [设置](templates/settings.html) | 滑杆与分段 |
+| 下载资源并接入 | [启动器](templates/launcher.html) | 时间线、进度和接入按钮 |
+| 显示战斗状态 | [HUD](templates/hud.html) | 地图与技能冷却 |
+| 右键菜单与操作确认 | [悬浮层](templates/overlay.html) | 对话框、菜单和 Toast |
+| 做一个支持搜索、筛选、排序的物品仓库 | [共鸣仓库](templates/inventory.html) | 项选择器、搜索框和详情卡 |
+| 做一个能对比装备属性的角色档案 | [共鸣者档案](templates/character.html) | 项选择器、属性条和内容色 |
+| 做一个能切换节点的监测看板 | [共鸣监测](templates/dashboard.html) | 分段控件、SVG 曲线和读数 |
+| 做一个支持失败重试的连接页 | [连接终端](templates/terminal.html) | 进度条、状态切换和重试 |
+| 做一个带底部抽屉的手机记录列表 | [手机终端](templates/mobile.html) | 安全区、抽屉和对话框 |
+| 做一个能收起快捷设置的桌面小窗 | [桌面伴侣](templates/companion.html) | 滑杆、开关和紧凑布局 |
+| 做一页可重放的 HUD 动效样张 | [动效样张](templates/motion.html) | 动效时长、重放和减少动态效果 |
+| 并排展示常见 HUD 错误和修法 | [设计对照](templates/antipatterns.html) | 硬性规则与反模式 |

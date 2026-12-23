@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>信号记录 · Resonance HUD</title>
+<link rel="stylesheet" href="../assets/resonance.css">
+<link rel="stylesheet" href="../assets/scenes.css">
+<style>
+main{max-width:430px}
+
+body{padding:0}
+main{min-height:100dvh;padding:26px 18px 90px}
+#logs{margin:28px 0 16px}
+.pick span,#status{color:var(--gold-bright);font-size:13px}
+nav{position:absolute;bottom:0;left:0;right:0;display:flex;padding-bottom:env(safe-area-inset-bottom);background:#101216}
+nav button{flex:1;padding:20px}
+nav button[aria-current=true]::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:12px}
+#sheet{margin:auto auto 0;width:min(430px,100%);max-width:100%;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+#sheet[open]{animation:slide 280ms var(--ease)}
+@keyframes slide{from{transform:translateY(100%)}}
+h3{font-size:25px;margin-top:16px}
+.btn{min-height:44px}
+</style>
+</head>
+<body>
+<main class="panel">
+<header><span class="code">RH　/　FIELD LOG　 /　 09</span><h1>信号记录</h1></header>
+<section class="card"><h2>当前频率<small>FREQUENCY</small></h2><strong class="readout">128.40 MHz</strong><p>北部观测站　/　信道 03</p></section>
+<section id="logs"><h2>接收记录<small>SIGNALS</small></h2><div class="stack"></div></section>
+<nav><button aria-current="true">全部记录</button><button>待同步</button></nav>
+<dialog id="sheet" aria-labelledby="station"><div class="code">SIGNAL　 /　 详情</div><h3 id="station"></h3><p>将本条观测数据写入本地演示档案。</p><div class="between"><button class="btn" id="back">取消</button><button class="btn" id="sync">同步记录</button></div></dialog>
+<dialog id="verify" aria-label="确认同步">确认同步当前记录？<p>本次将更新一条记录。</p><div class="between"><button class="btn" id="cancel">返回</button><button id="yes" class="btn">确认同步</button></div></dialog>
+<div id="status" role="status"></div>
+</main>
+<script src="../assets/resonance.js"></script>
+<script>
+const $ = selector => document.querySelector(selector)
+
+let active
+const list=$('.stack')
+for(const [i,name] of ['北岸风塔','寒潮断面','浮岛航标','深谷回波','暮色边境'].entries()){
+ const row=document.createElement('button')
+ row.className='pick'
+ row.innerHTML=`<b class="code">0${i+1}</b>${name}<span>${i>2?'已同步':'待同步'}</span>`
+ row.onclick=()=>{
+   active=row
+   $('#station').textContent=name
+   $('#status').textContent=''
+   $('#sheet').showModal()
+ }
+ list.append(row)
+}
+for(const dialog of document.querySelectorAll('dialog')) dialog.onclick=e=>{
+ if(e.target===dialog && e.clientY<dialog.getBoundingClientRect().top) dialog.close()
+}
+$('#back').onclick=()=>$('#sheet').close()
+$('#sync').onclick=()=>$('#verify').showModal()
+$('#cancel').onclick=()=>$('#verify').close()
+$('#yes').onclick=()=>{
+ $('#verify').close()
+ $('#sheet').close()
+ active.lastChild.textContent='已同步'
+ $('#status').textContent=$('#station').textContent+' · 已同步'
+ $('nav button').click()
+ active.focus()
+}
+document.querySelectorAll('nav button').forEach((button,i)=>button.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(el=>el.setAttribute('aria-current',el===button))
+ for(const row of list.children)row.hidden=!!i && row.lastChild.textContent==='已同步'
+})
+</script>
+</body>
+</html>
